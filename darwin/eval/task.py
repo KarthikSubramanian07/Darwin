@@ -64,7 +64,7 @@ class Task(BaseModel):
                 f"Task dataset {safe_id}.json not found in {DATA_DIR}. "
                 "Run: python scripts/build_task.py"
             )
-        return cls.model_validate(json.loads(path.read_text()))
+        return cls.model_validate(json.loads(path.read_text(encoding="utf-8")))
 
     @property
     def total_cases(self) -> int:

@@ -74,7 +74,7 @@
         },
         {
           "args": [
-            "Le présent contrat est régi par les lois de la République française."
+            "Le prÃ©sent contrat est rÃ©gi par les lois de la RÃ©publique franÃ§aise."
           ],
           "expected": {
             "jurisdiction": "France"

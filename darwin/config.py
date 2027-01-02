@@ -44,8 +44,8 @@ class Config:
             "FIREWORKS_BASE_URL", "https://api.fireworks.ai/inference/v1"
         )
     )
-    # Route model inference (mutation + race) through the Braintrust gateway so every call is
-    # traced and scored in Braintrust. Provider key lives in Braintrust AI-providers settings.
+    # Route the model calls of pipeline.build (decompose + synthesize) through the Braintrust
+    # gateway. Mutation calls always go to Fireworks directly (core/fw_client.py).
     use_braintrust_gateway: bool = field(
         default_factory=lambda: _flag("USE_BRAINTRUST_GATEWAY")
     )
@@ -77,11 +77,11 @@ class Config:
     # auto-reject + rollback beat happens on stage (SPEC section 7). -1 = off.
     seed_regression_gen: int = field(default_factory=lambda: _int("SEED_REGRESSION_GEN", -1))
 
-
     @property
     def model_calls_enabled(self) -> bool:
         """True when a model writes the mutations, False when they come from the built-in ladder."""
         return bool(self.features.fireworks and self.fireworks_api_key)
+
 
 def load_config() -> Config:
     """Build a Config from the current environment."""

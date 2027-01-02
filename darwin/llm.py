@@ -1,11 +1,10 @@
-"""Shared model-client factory. Used by the Fireworks mutation engine (Lane A) and the parallel
-model race (Lane C), so both go through one place.
+"""Model-client factory for the pipeline (decompose + synthesize).
 
-This is where Braintrust becomes core to inference, not just to scoring: when the Braintrust
-gateway is enabled, every model call in the race and every mutation request is routed through
-`https://gateway.braintrust.dev/v1` authenticated with the Braintrust key, so Braintrust traces,
-costs, and scores the whole population's inference. The Fireworks (or any provider) key lives in
-Braintrust org settings, not locally.
+When the Braintrust gateway is enabled, those calls are routed through
+`https://gateway.braintrust.dev/v1` authenticated with the Braintrust key, so Braintrust traces
+them. The provider key the gateway uses lives in Braintrust org settings; the pipeline still
+requires FIREWORKS_API_KEY locally before it calls a model. Mutation calls during a run do not go
+through here: core/fw_client.py calls Fireworks directly.
 
 Two modes (verified 2026-07, braintrust.dev + fireworks.ai):
   * gateway  -> base_url=https://gateway.braintrust.dev/v1, api_key=BRAINTRUST_API_KEY,

@@ -69,10 +69,6 @@ def test_non_regression_survives(guards):
     assert out[0].status == "evaluated"
 
 
-def test_promote_auto_approves_by_default(guards):
-    assert guards.promote(Genome(genome_id="champ")) is True
-
-
 def test_compute_caps(guards):
     cfg = load_config()
     assert guards.within_caps(1, 1.0) is True

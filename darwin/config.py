@@ -71,6 +71,7 @@ class Config:
     max_total_sandboxes: int = field(default_factory=lambda: _int("MAX_TOTAL_SANDBOXES", 48))
     max_wall_clock_s: int = field(default_factory=lambda: _int("MAX_WALL_CLOCK_S", 180))
     random_seed: int = field(default_factory=lambda: _int("RANDOM_SEED", 1337))
+    # Only 1 is accepted: there is no approval step during a run (see main.build_engine).
     auto_approve: bool = field(default_factory=lambda: _flag("AUTO_APPROVE"))
     # demo: generation index at which one deliberately-regressing canary child is seeded so the
     # auto-reject + rollback beat happens on stage (SPEC section 7). -1 = off.

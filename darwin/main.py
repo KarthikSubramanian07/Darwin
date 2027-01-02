@@ -54,6 +54,11 @@ def _make_sandbox_pool(config: Config):
 
 
 def build_engine(config: Config, task: Task, *, echo: bool = False, events: EventChannel | None = None):
+    if not config.auto_approve:
+        raise RunRefusedError(
+            "AUTO_APPROVE=0 asks for a human approval step, which Darwin does not have yet. "
+            "Remove the setting; the champion is only saved to the run record for you to review."
+        )
     # an injected channel lets the WS server (darwin/server/app.py) stream a run it started
     events = events if events is not None else EventChannel(echo=echo)
     sandboxes = _make_sandbox_pool(config)

@@ -98,16 +98,7 @@ class Guards:
                 except Exception:  # noqa: BLE001 - rollback must never crash the loop
                     pass
 
-    # -- Pillar 4: human veto + compute cap --------------------------------------------- #
-
-    def promote(self, champion: Genome) -> bool:
-        """Gate on promoting a NEW champion via human veto. AUTO_APPROVE bypasses for demo
-        speed, but the gate stays real (a real veto UI resolves it in the dashboard)."""
-        if self.config.auto_approve:
-            self._emit("champion_approved", {"genome_id": champion.genome_id, "auto": True})
-            return True
-        self._emit("awaiting_veto", {"genome_id": champion.genome_id})
-        return True  # a real veto UI resolves this in the dashboard; default allow
+    # -- Pillar 4: compute cap ---------------------------------------------------------- #
 
     def within_caps(self, sandboxes_used: int, elapsed_s: float) -> bool:
         ok = (

@@ -118,9 +118,10 @@ class EvolutionEngine:
             elite = select(variants, self.config.elite_k)
             gen_best = elite[0] if elite else champion
 
-            # Elitism: never let the champion regress. Carry the prior champion if this gen is worse.
-            if champion is not None and (gen_best is None or gen_best.fitness < champion.fitness):
-                elite = [champion, *[e for e in elite if e.genome.genome_id != champion.genome_id]]
+            # Elitism: never let the champion regress. Carry the prior champion if this gen is worse
+            # or if nothing in it survived.
+            if champion is not None and (not elite or gen_best.fitness < champion.fitness):
+                elite = [champion, *[e for e in elite if e.genome.genome_id != champion.genome.genome_id]]
                 elite = elite[: max(1, self.config.elite_k)]
                 gen_best = champion
 
@@ -170,6 +171,8 @@ class EvolutionEngine:
                 break
             if best_fitness >= 1.0:
                 break  # solved
+            if not elite:
+                continue  # nothing to breed from yet: retry the same population
 
             # Mutate the next generation (elitism keeps the elite unchanged)
             offspring = self.mutator.mutate_offspring(

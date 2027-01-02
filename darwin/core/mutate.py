@@ -9,16 +9,16 @@ Phase 3 (this file, behind FEATURE_FIREWORKS): each offspring is produced by ONE
 function-calling request, run on the PARENT'S model gene - so the model race is literal: each
 lineage's model rewrites that lineage's code, and better models climb faster. The call returns
 {target, new_content, lineage_note} where target is one of prompt | params | model |
-tool:<name>. The "model" target swaps the gene to another catalog model. Any API error,
-malformed reply, or invalid mutation falls back to the canned ladder child, so the climb never
-stalls (DECISIONS D2).
+tool:<name>. The "model" target swaps the gene to another catalog model. After any API error,
+malformed reply, or invalid mutation the parent is carried forward unchanged: the ladder holds
+hand-written solutions, and a model must not be credited with those (DECISIONS D13).
 
 Live-probe findings baked in (2026-07-24, see LEARNINGS.md):
   * tool_choice must FORCE the function - some models (kimi-k2p6) otherwise reply with prose.
   * Returned arguments need strict validation - models fill `target` loosely.
 
-HARD RULE: the mutator only ever receives a Genome, never the fitness code. It cannot reach the
-grader by construction (DECISIONS D3). GRADER_TOKENS screening here is defense in depth on top
+HARD RULE: no prompt may contain an expected answer. The model sees its source, the spec, and for
+each failing case the input and its own wrong output (DECISIONS D3, D13). GRADER_TOKENS screening here is defense in depth on top
 of guards.screen().
 """
 
@@ -91,7 +91,7 @@ class Mutator:
         n: int,
         generation: int = 1,
     ) -> list[Genome]:
-        """Produce `n` children from the elite. Fireworks path per-child with canned fallback.
+        """Produce `n` children from the elite: one model call each, or the ladder when offline.
 
         Fireworks calls run CONCURRENTLY (bounded by the client's semaphore): live p50 was
         ~12.6s per call, so a sequential generation of 6 offspring cost ~75s of pure mutation
@@ -119,8 +119,9 @@ class Mutator:
                     if child is not None and child_id in self.call_stats:
                         latencies.append(self.call_stats[child_id]["latency_ms"])
         for k in range(n):
-            if children[k] is None:  # offline path, or a fireworks child that fell through
-                children[k] = self._canned_child(elite[k % len(elite)], k, generation)
+            if children[k] is None:
+                make = self._unchanged_child if self.use_fireworks else self._canned_child
+                children[k] = make(elite[k % len(elite)], k, generation)
         if latencies:
             p50 = int(statistics.median(latencies))
             print(
@@ -160,7 +161,7 @@ class Mutator:
                     "cost_est": stats.cost_est,
                 }
             return child
-        except Exception:  # noqa: BLE001 - any API/parse failure means: use the canned path
+        except Exception:  # noqa: BLE001 - any API/parse failure means: no usable mutation
             return None
 
     def _apply_mutation(
@@ -275,6 +276,15 @@ class Mutator:
     # ------------------------------------------------------------------ #
     # Offline canned mutation (Phase 0, the demo floor - unchanged)
     # ------------------------------------------------------------------ #
+
+    def _unchanged_child(self, parent: Variant, k: int, generation: int) -> Genome:
+        self._counter += 1
+        return parent.genome.clone(
+            genome_id=f"g{generation}-{self._counter}",
+            generation=generation,
+            parent_ids=[parent.genome.genome_id],
+            lineage_note="no usable reply from the model; carried forward unchanged",
+        )
 
     def _canned_child(self, parent: Variant, k: int, generation: int) -> Genome:
         targets = self._improvable_problems(parent)

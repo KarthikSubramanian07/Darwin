@@ -83,7 +83,8 @@ class Fitness:
                 elif err is not None:
                     detail = f"raised: {err}"
                 else:
-                    detail = f"expected {expected!r}, got {got!r}"
+                    # The mutator reads this text, so it must not contain the expected answer.
+                    detail = f"wrong answer: got {got!r} for input {case.args!r}"
                 per_case.append(
                     PerCase(case_id=f"{problem_id}#{idx}", score=s, output=got, error=detail)
                 )

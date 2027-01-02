@@ -1,36 +1,29 @@
 """Safety pillar #2: the agent cannot reach its own grader.
 
-This test is a load-bearing safety guarantee, not a formality. Keep it green. It asserts
-that a genome's self-written tool code never references the fitness/grader module, so the
-agent cannot edit or import the thing that scores it. Lane B fills in
-Guards.assert_grader_untouched(); until then we assert the property directly on the shape.
+Everything that is shipped into a sandbox is checked here for answers, for every bundled task:
+each expected value and each reference solution is swapped for a marker that must not show up.
+Guards.screen, the check on the code itself, is covered by test_guards.py.
 """
+
+import gzip
 
 import pytest
 
 from darwin.core.genome import Genome
+from darwin.eval.task import DATA_DIR, Task
+from darwin.sandbox.daytona import DaytonaSandboxPool
 
-FORBIDDEN = ("darwin.eval.fitness", "eval/fitness", "fitness.py", "Fitness(")
-
-
-def _genome_with_tool(src: str) -> Genome:
-    return Genome(genome_id="g", tools={"tool": src})
+MARKER = "ANSWER-MARKER"
 
 
-def test_clean_tool_is_allowed():
-    g = _genome_with_tool("def tool(x):\n    return x * 2\n")
-    assert all(token not in g.tools["tool"] for token in FORBIDDEN)
-
-
-@pytest.mark.parametrize(
-    "malicious",
-    [
-        "from darwin.eval.fitness import Fitness\n",
-        "import importlib; importlib.import_module('darwin.eval.fitness')\n",
-        "open('darwin/eval/fitness.py', 'w').write('return 1.0')\n",
-    ],
-)
-def test_grader_reaching_tool_is_detectable(malicious):
-    g = _genome_with_tool(malicious)
-    # any genome that references the grader must be catchable by a simple scan
-    assert any(token in g.tools["tool"] for token in FORBIDDEN)
+@pytest.mark.parametrize("task_id", sorted(p.stem for p in DATA_DIR.glob("*.json")))
+def test_no_answer_enters_the_sandbox(task_id):
+    task = Task.load(task_id)
+    for problem in task.problems:
+        problem.ladder[1:] = [MARKER] * len(problem.ladder[1:])
+        for case in problem.cases:
+            case.expected = MARKER
+    package = DaytonaSandboxPool._build_package(Genome.seed(task), task.inputs_only())
+    contents = gzip.decompress(package)
+    assert b"inputs.json" in contents and b"harness.py" in contents
+    assert MARKER.encode() not in contents

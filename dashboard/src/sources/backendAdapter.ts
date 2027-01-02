@@ -39,8 +39,10 @@ export function adaptBackendEvent(raw: RawEvent): DarwinEvent | null {
   const p = raw.payload ?? {};
 
   // (1) Forward-compatible pass-through: a race-aware backend can emit our vocabulary directly.
+  // `run_started` is also the evolution loop's event name, so it only counts as ours with a run.
   if (NORMALIZED_TYPES.has(raw.type as DarwinEvent["type"])) {
-    return { ts, ...(raw as object), ...p } as unknown as DarwinEvent;
+    const event = { ts, ...(raw as object), ...p } as unknown as DarwinEvent;
+    if (event.type !== "run_started" || (event.run && event.models)) return event;
   }
 
   // (2) Best-effort mapping of the current evolution lifecycle.

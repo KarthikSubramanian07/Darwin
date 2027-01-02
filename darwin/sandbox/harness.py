@@ -12,6 +12,8 @@ The expected answers never enter the sandbox, so the agent's code cannot read th
 
 from __future__ import annotations
 
+import json
+
 HARNESS_SRC = r'''
 import json, os, sys, traceback
 
@@ -35,7 +37,7 @@ for problem_id, info in spec.items():
         fn = ns.get(entry)
         if fn is None:
             load_err = "entrypoint '%s' not defined" % entry
-    except Exception as e:  # noqa: BLE001
+    except (Exception, SystemExit) as e:  # noqa: BLE001
         load_err = "".join(traceback.format_exception_only(type(e), e)).strip()
 
     per_case = []
@@ -47,7 +49,7 @@ for problem_id, info in spec.items():
             got = fn(*args)
             json.dumps(got)  # ensure serializable; non-serializable output is a failure
             per_case.append({"got": got, "error": None})
-        except Exception as e:  # noqa: BLE001
+        except (Exception, SystemExit) as e:  # noqa: BLE001
             per_case.append(
                 {"got": None, "error": "".join(traceback.format_exception_only(type(e), e)).strip()}
             )
@@ -64,5 +66,18 @@ def parse_result(stdout: str) -> dict:
     for line in stdout.splitlines():
         idx = line.find(RESULT_PREFIX)
         if idx != -1:
-            return __import__("json").loads(line[idx + len(RESULT_PREFIX) :])
+            results = json.loads(line[idx + len(RESULT_PREFIX) :])
+            return {
+                pid: [_storable(entry) for entry in entries] for pid, entries in results.items()
+            }
     raise ValueError("harness produced no DARWIN_RESULT line")
+
+
+def _storable(entry: dict) -> dict:
+    """Lone surrogates are valid in JSON escapes but not in UTF-8, so one such string would make
+    the finished run impossible to save. Treat it as a failed case."""
+    try:
+        json.dumps(entry, ensure_ascii=False).encode()
+        return entry
+    except UnicodeEncodeError:
+        return {"got": None, "error": "output is not valid UTF-8 text"}

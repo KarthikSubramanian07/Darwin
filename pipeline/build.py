@@ -54,9 +54,25 @@ def build_industry_task(industry: str, config: Config) -> Task:
     return Task(task_id=key, industry=key, description=f"{industry} tasks", problems=problems)
 
 
-def write_task(task: Task) -> Path:
+class UnusableTaskError(ValueError):
+    """The task must not be written: it cannot be scored, or it would replace another one."""
+
+
+def write_task(task: Task, *, force: bool = False) -> Path:
+    empty = [p.case_id for p in task.problems if not p.cases]
+    if empty:
+        raise UnusableTaskError(
+            f"no evaluation cases for {', '.join(empty)}, so nothing could be scored. New "
+            "industries need a live Fireworks key (FEATURE_FIREWORKS=1 + FIREWORKS_API_KEY); "
+            f"built in: {', '.join(INDUSTRIES)}."
+        )
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     path = DATA_DIR / f"{task.task_id}.json"
+    if path.exists() and not force:
+        if json.loads(path.read_text(encoding="utf-8")).get("industry") != task.industry:
+            raise UnusableTaskError(
+                f"{path} is a different task. Pick another name, or pass --force to replace it."
+            )
     path.write_text(json.dumps(task.model_dump(), indent=2) + "\n")
     return path
 
@@ -64,10 +80,16 @@ def write_task(task: Task) -> Path:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build an industry into a Darwin task.")
     parser.add_argument("industry", help="e.g. legal, support, or a new one")
+    parser.add_argument(
+        "--force", action="store_true", help="replace an existing task that has the same name"
+    )
     args = parser.parse_args()
     config = load_config()
     task = build_industry_task(args.industry, config)
-    path = write_task(task)
+    try:
+        path = write_task(task, force=args.force)
+    except UnusableTaskError as e:
+        raise SystemExit(f"[pipeline] not written: {e}") from None
     print(
         f"[pipeline] {task.task_id}: {len(task.problems)} tasks, {task.total_cases} cases -> {path}"
     )

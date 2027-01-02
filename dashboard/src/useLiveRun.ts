@@ -6,7 +6,7 @@
 // falls back to the bundled replay - with the honest "cached" badge, never a fake "live".
 
 import { useEffect, useRef, useState } from "react";
-import { apiUrl, liveWsUrl } from "./lib/wsUrl";
+import { apiUrl, liveWsUrl, mayHaveLiveServer } from "./lib/wsUrl";
 import type { EventKind, Genome, RunEvent } from "./run";
 
 export interface LiveRewrite {
@@ -164,6 +164,7 @@ export function useLiveRun() {
   const wsRef = useRef<WebSocket | null>(null);
 
   useEffect(() => {
+    if (!mayHaveLiveServer()) return;
     let closed = false;
     let retry = 0;
     let timer = 0;

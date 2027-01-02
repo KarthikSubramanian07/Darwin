@@ -89,6 +89,14 @@ export function RunView({
         </div>
       ) : state.phase === "decomposing" ? (
         <Decomposition industry={state.summary?.industry ?? industry} tasks={state.tasks} />
+      ) : mode === "live" && state.tasks.length === 0 ? (
+        // The evolution engine reports no task x model results, so there is no card to show.
+        <div className="live-waiting">
+          <p className="dim">
+            Run finished. The local engine does not send race results to this page yet; its scores
+            are on the <a href="/">home page</a>.
+          </p>
+        </div>
       ) : (
         <>
           <div className="race-layout">

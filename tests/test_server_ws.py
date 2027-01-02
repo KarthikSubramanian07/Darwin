@@ -29,7 +29,10 @@ def client(offline_env):
     import darwin.server.app as app_module
 
     importlib.reload(app_module)
-    return TestClient(app_module.app), app_module
+    yield TestClient(app_module.app), app_module
+    # a run still finishing would clear the next test's "running" flag
+    if (thread := app_module._run_state["thread"]) is not None:
+        thread.join(timeout=30)
 
 
 def test_status_starts_idle(client):

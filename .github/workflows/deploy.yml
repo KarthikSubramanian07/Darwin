@@ -45,7 +45,8 @@ jobs:
         if: steps.gate.outputs.ok == 'true'
         working-directory: dashboard
         run: |
-          npm ci || npm install
+          npm ci
+          npm test
           npm run build
       - name: Deploy to Cloudflare Pages
         if: steps.gate.outputs.ok == 'true'

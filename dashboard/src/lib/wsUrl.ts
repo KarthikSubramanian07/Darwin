@@ -19,6 +19,17 @@ export function liveWsUrl(): string {
   return `${proto}//${location.host}/ws`;
 }
 
+// The public static site has no event server, so trying to reach one only logs errors for every
+// visitor. Look for one in dev, when a backend is configured, or on the developer's own machine.
+export function mayHaveLiveServer(): boolean {
+  const { DEV, VITE_WS_URL, VITE_API_URL } = import.meta.env;
+  return (
+    DEV ||
+    Boolean(VITE_WS_URL || VITE_API_URL) ||
+    ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)
+  );
+}
+
 // Resolve a REST path (/api/run, /api/status) against the backend. Same story as the WS URL: in
 // production the static site has no backend of its own, so calls must go to VITE_API_URL. In dev
 // the Vite proxy handles /api, so we return the relative path and let it resolve to localhost.

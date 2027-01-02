@@ -8,10 +8,12 @@ unknown industries). Always returns a list of TaskSpec; never raises during a de
 from __future__ import annotations
 
 import json
+import keyword
 
 from pydantic import BaseModel
 
 from darwin.config import Config
+from darwin.safety.ids import slugify_tool_id
 from pipeline.industries import INDUSTRIES
 
 
@@ -77,7 +79,30 @@ def _fireworks_decompose(industry: str, config: Config, n_tasks: int) -> list[Ta
         response_format={"type": "json_object"},
     )
     data = json.loads(resp.choices[0].message.content)
-    specs = [TaskSpec(**t) for t in data.get("tasks", [])][:n_tasks]
+    specs = _clean_specs(data.get("tasks", []))[:n_tasks]
     if not specs:
         raise ValueError("empty decomposition")
+    return specs
+
+
+def _clean_specs(raw_tasks: list) -> list[TaskSpec]:
+    """Keep the usable tasks from a model reply. Case ids become file names and grading keys, so
+    they are normalized and made unique; the entrypoint is pasted into Python source
+    (build._seed_stub), so anything but a plain function name is dropped."""
+    specs: list[TaskSpec] = []
+    taken: set[str] = set()
+    for raw in raw_tasks:
+        try:
+            spec = TaskSpec(**raw)
+        except (TypeError, ValueError):
+            continue
+        if not spec.entrypoint.isidentifier() or keyword.iskeyword(spec.entrypoint):
+            continue
+        base = case_id = slugify_tool_id(spec.case_id)
+        n = 2
+        while case_id in taken:
+            case_id = f"{base}_{n}"
+            n += 1
+        taken.add(case_id)
+        specs.append(spec.model_copy(update={"case_id": case_id}))
     return specs

@@ -12,6 +12,7 @@ Invariants that MUST hold:
 from __future__ import annotations
 
 import concurrent.futures as cf
+import secrets
 import time
 
 from darwin.config import Config
@@ -65,11 +66,12 @@ class EvolutionEngine:
 
     def run(self, task) -> RunRecord:  # noqa: ANN001
         started = time.time()
-        run_id = f"run-{self.config.random_seed}-{int(started)}"
+        # The suffix keeps runs that start in the same second from overwriting each other's record.
+        run_id = f"run-{self.config.random_seed}-{int(started)}-{secrets.token_hex(3)}"
 
-        population = [
-            Genome.seed(task, genome_id=f"g0-{i}") for i in range(self.config.population_size)
-        ]
+        # The cap is a budget: never start a generation that would overrun it.
+        population_size = min(self.config.population_size, self.config.max_total_sandboxes)
+        population = [Genome.seed(task, genome_id=f"g0-{i}") for i in range(population_size)]
         # THE MODEL RACE: when the mutator carries a live catalog, round-robin gen-0 across it
         # so every model starts a lineage. Offline (empty catalog) all seeds keep DEFAULT_MODEL
         # and the deterministic climb is untouched.
@@ -84,7 +86,7 @@ class EvolutionEngine:
             task_id=task.task_id,
             seed=self.config.random_seed,
             config={
-                "population_size": self.config.population_size,
+                "population_size": population_size,
                 "generations": self.config.generations,
                 "elite_k": self.config.elite_k,
                 "real_isolation": getattr(self.sandboxes, "is_real_isolation", False),
@@ -95,7 +97,7 @@ class EvolutionEngine:
             "task": task.task_id,
             "total_cases": task.total_cases,
             "generations": self.config.generations,
-            "population_size": self.config.population_size,
+            "population_size": population_size,
             "real_isolation": getattr(self.sandboxes, "is_real_isolation", False),
         })
 
@@ -118,9 +120,10 @@ class EvolutionEngine:
             elite = select(variants, self.config.elite_k)
             gen_best = elite[0] if elite else champion
 
-            # Elitism: never let the champion regress. Carry the prior champion if this gen is worse.
-            if champion is not None and (gen_best is None or gen_best.fitness < champion.fitness):
-                elite = [champion, *[e for e in elite if e.genome.genome_id != champion.genome_id]]
+            # Elitism: never let the champion regress. Carry the prior champion if this gen is worse
+            # or if nothing in it survived.
+            if champion is not None and (not elite or gen_best.fitness < champion.fitness):
+                elite = [champion, *[e for e in elite if e.genome.genome_id != champion.genome.genome_id]]
                 elite = elite[: max(1, self.config.elite_k)]
                 gen_best = champion
 
@@ -165,15 +168,21 @@ class EvolutionEngine:
             # record parent fitness for next-gen regression checks
             parent_fitness = {v.genome.genome_id: v.fitness for v in variants if v.status == "evaluated"}
 
-            # compute / wall-clock cap
-            if not self.guards.within_caps(self._sandboxes_used, time.time() - started):
-                break
             if best_fitness >= 1.0:
                 break  # solved
+            if gen_index + 1 == self.config.generations:
+                break  # last generation: nothing left to breed
+            # compute / wall-clock cap, counting the generation about to start
+            if not self.guards.within_caps(
+                self._sandboxes_used + population_size, time.time() - started
+            ):
+                break
+            if not elite:
+                continue  # nothing to breed from yet: retry the same population
 
             # Mutate the next generation (elitism keeps the elite unchanged)
             offspring = self.mutator.mutate_offspring(
-                elite, variants, self.config.population_size - len(elite), generation=gen_index + 1
+                elite, variants, population_size - len(elite), generation=gen_index + 1
             )
             genomes_by_id = {v.genome.genome_id: v.genome for v in variants}
             for child in offspring:

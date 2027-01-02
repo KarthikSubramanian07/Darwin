@@ -46,6 +46,10 @@ _DEFAULT_PRICE = (1.0, 3.0)  # conservative fallback for unpriced models
 
 _RETRYABLE_STATUS = {429, 500, 502, 503, 504}
 
+# The SDK waits 600s by default, which would outlast the run's own wall-clock cap. Live p50 was
+# ~12.6s, so a call this slow is stuck. Timeouts are not retried.
+_CALL_TIMEOUT_S = 60.0
+
 
 @dataclass
 class CallStats:
@@ -93,7 +97,7 @@ class FireworksClient:
         if not self.enabled:
             return list(RACE_MODELS)
         try:
-            ids = [m.id for m in self._sdk().models.list().data]
+            ids = [m.id for m in self._sdk().models.list(timeout=_CALL_TIMEOUT_S).data]
             live = [m for m in RACE_MODELS if m in ids]
             return live or list(RACE_MODELS)
         except Exception:  # noqa: BLE001 - catalog drift must never break a run
@@ -115,7 +119,7 @@ class FireworksClient:
                 t0 = time.time()
                 try:
                     resp = self._sdk().chat.completions.create(
-                        model=model, messages=messages, **kwargs
+                        model=model, messages=messages, timeout=_CALL_TIMEOUT_S, **kwargs
                     )
                     usage = getattr(resp, "usage", None)
                     tokens_in = getattr(usage, "prompt_tokens", 0) or 0

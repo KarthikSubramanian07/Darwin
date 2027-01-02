@@ -118,3 +118,22 @@ def test_non_retryable_errors_raise_immediately(flagged_config, monkeypatch):
     with pytest.raises(_Boom):
         client.chat(model="m", messages=[])
     assert sdk.calls == 1
+
+
+def test_a_stalled_call_times_out_well_inside_the_run_cap(flagged_config):
+    import httpx
+
+    seen = {}
+
+    def reply(request):
+        seen[request.url.path] = request.extensions["timeout"]["read"]
+        return httpx.Response(200, json={"id": "x", "object": "list", "data": [], "choices": []})
+
+    client = FireworksClient(flagged_config)
+    client._client = client._sdk().with_options(
+        http_client=httpx.Client(transport=httpx.MockTransport(reply))
+    )
+    client.catalog()
+    client.chat(model="m", messages=[])
+    assert len(seen) == 2
+    assert all(read < flagged_config.max_wall_clock_s for read in seen.values()), seen

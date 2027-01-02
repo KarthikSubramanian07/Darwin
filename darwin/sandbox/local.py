@@ -2,7 +2,7 @@
 
 HONEST CAVEAT (see DECISIONS.md D2): this is NOT real isolation. It runs the genome's code
 in a separate Python process inside a temp directory, with a wall-clock timeout and (on POSIX)
-soft CPU/memory rlimits. It is the demo floor and offline insurance, not a security boundary.
+soft CPU/memory/file-size rlimits. It is the demo floor and offline insurance, not a security boundary.
 Real containment is darwin/sandbox/daytona.py.
 """
 
@@ -22,6 +22,7 @@ from darwin.sandbox.harness import HARNESS_SRC, parse_result
 
 _CPU_SECONDS = 5
 _MEM_BYTES = 512 * 1024 * 1024
+_OUTPUT_BYTES = 4 * 1024 * 1024  # per file the child writes, stdout and stderr included
 _WALL_TIMEOUT = 10
 
 # Allowlist for the child process environment. Genome tool code is untrusted LLM
@@ -57,6 +58,7 @@ def _limit_resources() -> None:  # pragma: no cover - POSIX-only, exercised in s
 
         resource.setrlimit(resource.RLIMIT_CPU, (_CPU_SECONDS, _CPU_SECONDS))
         resource.setrlimit(resource.RLIMIT_AS, (_MEM_BYTES, _MEM_BYTES))
+        resource.setrlimit(resource.RLIMIT_FSIZE, (_OUTPUT_BYTES, _OUTPUT_BYTES))
     except Exception:
         pass
 
@@ -101,21 +103,28 @@ class LocalSandboxPool:
         try:
             # Scrub the environment: genome tool code is untrusted LLM output and must
             # never inherit DAYTONA_/BRAINTRUST_/FIREWORKS_ API keys from the parent.
-            proc = subprocess.run(
-                [sys.executable, "harness.py"],
-                cwd=wd,
-                capture_output=True,
-                text=True,
-                timeout=_WALL_TIMEOUT,
-                env=_sandbox_env(),
-                preexec_fn=_limit_resources if sys.platform != "win32" else None,
-            )
+            # Output goes to size-limited files, not pipes: a tool that prints in a loop would
+            # otherwise fill this process's memory.
+            with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err_out:
+                subprocess.run(
+                    [sys.executable, "harness.py"],
+                    cwd=wd,
+                    stdout=out,
+                    stderr=err_out,
+                    timeout=_WALL_TIMEOUT,
+                    env=_sandbox_env(),
+                    preexec_fn=_limit_resources if sys.platform != "win32" else None,
+                )
+                out.seek(0)
+                err_out.seek(0)
+                stdout = out.read().decode("utf-8", "replace")
+                stderr = err_out.read().decode("utf-8", "replace")
         except subprocess.TimeoutExpired:
             return {pid: [{"got": None, "error": "timeout"} for _ in info["cases"]] for pid, info in inputs_spec.items()}
         try:
-            return parse_result(proc.stdout)
+            return parse_result(stdout)
         except ValueError:
-            err = (proc.stderr or "harness crashed").strip()[-500:]
+            err = (stderr or "harness crashed").strip()[-500:]
             return {pid: [{"got": None, "error": err} for _ in info["cases"]] for pid, info in inputs_spec.items()}
 
     def handle_by_id(self, sandbox_id: str) -> LocalHandle | None:

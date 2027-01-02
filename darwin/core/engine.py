@@ -12,6 +12,7 @@ Invariants that MUST hold:
 from __future__ import annotations
 
 import concurrent.futures as cf
+import secrets
 import time
 
 from darwin.config import Config
@@ -65,7 +66,8 @@ class EvolutionEngine:
 
     def run(self, task) -> RunRecord:  # noqa: ANN001
         started = time.time()
-        run_id = f"run-{self.config.random_seed}-{int(started)}"
+        # The suffix keeps runs that start in the same second from overwriting each other's record.
+        run_id = f"run-{self.config.random_seed}-{int(started)}-{secrets.token_hex(3)}"
 
         # The cap is a budget: never start a generation that would overrun it.
         population_size = min(self.config.population_size, self.config.max_total_sandboxes)

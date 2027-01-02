@@ -3,7 +3,7 @@
     python scripts/precompute_library.py --runs 3            # live (uses .env flags/keys)
     python scripts/precompute_library.py --runs 3 --offline  # flag-off dry-runs
 
-Each run gets its own seed (base seed + index) so the library shows distinct, real climbs.
+Each run gets its own seed (base seed + index), which labels the run; it does not drive the climb.
 Every record is a genuine engine run persisted via darwin.main.persist; the dashboard shows
 them with the explicit "cached" badge (SPEC section 3 honesty rule - never present a cached
 run as live). Wall-clock per run is printed so the <2 minute live-run budget (SPEC section 3)

@@ -72,3 +72,9 @@ def test_offline_uses_unisolated_sandbox_labeled_honestly():
 
 def test_env_offline_flag_forces_local(offline_env):
     assert os.getenv("FEATURE_DAYTONA") == "0"
+
+
+def test_runs_started_in_the_same_second_get_their_own_record(offline_env, monkeypatch):
+    monkeypatch.setenv("GENERATIONS", "1")
+    monkeypatch.setattr("darwin.core.engine.time.time", lambda: 1_800_000_000.0)
+    assert _run()[0].run_id != _run()[0].run_id

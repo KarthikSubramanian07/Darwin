@@ -1,5 +1,6 @@
 [build-system]
-requires = ["hatchling>=1.27"]
+# Pinned: another version can change the sdist bytes, and Formula/trydarwin.rb pins their hash.
+requires = ["hatchling==1.33.0"]
 build-backend = "hatchling.build"
 
 [project]

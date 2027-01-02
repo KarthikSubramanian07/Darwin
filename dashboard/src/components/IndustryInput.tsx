@@ -29,8 +29,8 @@ export function IndustryInput({
         <h1 className="landing-title">The best agent, and model, for every task you run.</h1>
         <p className="landing-sub">
           Name your domain. Darwin decomposes it into tasks, evolves a specialist agent for each,
-          races the models, and hands back a routing card, every score a real Braintrust
-          experiment, every run inside a Daytona sandbox.
+          races the models, and hands back a routing card. This page plays sample data with
+          made-up scores; run the engine yourself for real ones.
         </p>
 
         <form className="industry-form" onSubmit={submit}>
@@ -66,7 +66,7 @@ export function IndustryInput({
 
         <div className="landing-foot">
           <button className="link-btn" onClick={onOpenLibrary}>
-            Open a previous run →
+            Open a sample run →
           </button>
         </div>
       </div>

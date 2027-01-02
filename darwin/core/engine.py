@@ -92,6 +92,8 @@ class EvolutionEngine:
         )
         self._emit("run_started", {
             "run_id": run_id,
+            # False offline: mutations then come from the task's built-in solutions
+            "model_calls": bool(getattr(self.mutator, "use_fireworks", False)),
             "task": task.task_id,
             "total_cases": task.total_cases,
             "generations": self.config.generations,
@@ -126,14 +128,12 @@ class EvolutionEngine:
 
             if gen_best is not None and gen_best.fitness >= best_fitness:
                 if champion is None or gen_best.genome.genome_id != champion.genome.genome_id:
-                    # Pillar 4: gate promotion of a NEW champion
-                    if self.guards.promote(gen_best.genome):
-                        champion = gen_best
-                        self._emit("champion_changed", {
-                            "genome_id": champion.genome.genome_id,
-                            "fitness": champion.fitness,
-                            "generation": gen_index,
-                        })
+                    champion = gen_best
+                    self._emit("champion_changed", {
+                        "genome_id": champion.genome.genome_id,
+                        "fitness": champion.fitness,
+                        "generation": gen_index,
+                    })
                 best_fitness = max(best_fitness, gen_best.fitness)
 
             gen = Generation(

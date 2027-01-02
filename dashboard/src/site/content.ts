@@ -15,7 +15,7 @@ export const CONTACT_EMAIL = "karthik.subramanian@berkeley.edu";
 export const BRAND = "Darwin";
 export const TAGLINE = "the evolutionary optimizer for AI agents";
 export const SUMMARY =
-  "Darwin is an open-source, MIT-licensed evolutionary optimizer for AI agents. Give it a task and it evolves the whole agent that solves it: the system prompt, the tool code the agent writes for itself, and the model it runs on. Every variant runs in an isolated sandbox, is scored by a grader it cannot modify, and is rolled back if it regresses.";
+  "Darwin is an open-source, MIT-licensed evolutionary optimizer for AI agents. Give it a task and it evolves the whole agent that solves it: the system prompt, the tool code the agent writes for itself, and the model it runs on. Model-written code runs in an isolated sandbox, is scored by a grader it cannot modify, and is rolled back if it regresses.";
 
 /** Inline text supports `[label](href)` links and `code` spans; nothing else. */
 export type Block =
@@ -117,10 +117,10 @@ export const HOME: Page = {
       heading: "The safety spine",
       blocks: [
         list(
-          "Sandboxed self-modification: genome code never runs in the host process.",
-          "An immutable grader: the mutator is never handed the eval, and a test enforces it.",
+          "Sandboxed self-modification: model-written code runs only in a Daytona sandbox unless you explicitly allow your own machine.",
+          "An immutable grader: the mutator never sees the expected answers, and a test enforces it.",
           "Regression auto-rejection and rollback: a worse child is killed and its sandbox restored.",
-          "Human veto and a hard compute cap: no new champion is promoted without sign-off.",
+          "Nothing deploys itself: the champion is saved to a file for you to review, and a hard compute cap ends the run.",
         ),
       ],
     },
@@ -162,7 +162,7 @@ export const LAB: Page = {
           "A routing card: the recommended model for each task, with the evidence behind it.",
         ),
         p(
-          "The public deployment plays a recorded race so it works without any backend. Run the engine locally (see [Developers](/developers)) to race models on your own tasks.",
+          "The public deployment plays sample data with made-up scores, to show how the Lab works: no models were called for it. Run the engine locally (see [Developers](/developers)) to evolve agents on your own tasks; watch those runs on the home page, because the Lab grid does not take live results yet.",
         ),
       ],
     },
@@ -186,7 +186,7 @@ export const ABOUT: Page = {
       heading: "Why Darwin exists",
       blocks: [
         p(
-          "Most teams pick one model for everything and hand-tune one agent for weeks. Both are the wrong unit of work. The thing you actually want is the best whole agent for the task in front of you, and you want it to find itself. The reason almost nobody ships that is safety: an AI rewriting its own code is a liability no one signs off on. Darwin makes that safe by construction, with sandboxes, an immutable grader, automatic rollback, and a human veto.",
+          "Most teams pick one model for everything and hand-tune one agent for weeks. Both are the wrong unit of work. The thing you actually want is the best whole agent for the task in front of you, and you want it to find itself. The reason almost nobody ships that is safety: an AI rewriting its own code is a liability no one signs off on. Darwin makes that safe by construction, with sandboxes, an immutable grader, automatic rollback, and a hard compute cap. Nothing is deployed for you: you review the result.",
         ),
       ],
     },
@@ -273,7 +273,7 @@ export const PRIVACY: Page = {
         list(
           "trydarwin.pages.dev is a static site hosted on Cloudflare Pages. Cloudflare processes standard request data (such as IP address, user agent, and requested URL) to serve and protect the site, under Cloudflare's own privacy policy.",
           "Pages load the DM Sans and JetBrains Mono typefaces from Google Fonts, so your browser makes a request to Google when you visit.",
-          "The demos on this site play recorded runs. Nothing you click is sent to a Darwin server, because there is none.",
+          "The demos on this site play bundled sample data. Nothing you click is sent to a Darwin server, because there is none.",
           "We set no cookies and run no analytics or advertising scripts.",
         ),
       ],
@@ -365,7 +365,7 @@ export const DEVELOPERS: Page = {
           "Darwin does not issue API keys. Copy `.env.example` to `.env` and add keys only for the integrations you want, then flip their feature flags:",
         ),
         list(
-          "`FEATURE_FIREWORKS=1` with `FIREWORKS_API_KEY` for LLM mutation and the model race.",
+          "`FEATURE_FIREWORKS=1` with `FIREWORKS_API_KEY` for LLM mutation and the model race. This needs Daytona too, or `DARWIN_ALLOW_LOCAL_EXEC=1` to run model-written code on your own machine without isolation.",
           "`FEATURE_BRAINTRUST=1` with `BRAINTRUST_API_KEY` to log every evaluation as an experiment.",
           "`FEATURE_DAYTONA=1` with `DAYTONA_API_KEY` to run variants in remote sandboxes with snapshot rollback.",
         ),
@@ -375,7 +375,7 @@ export const DEVELOPERS: Page = {
       heading: "Sandbox environment",
       blocks: [
         p(
-          "Offline mode is the sandbox: it exercises the full loop with no keys, and CI runs the entire test suite this way. For a visual sandbox, the [homepage](/) replays a recorded evolution and [the Lab](/app) replays a recorded model race.",
+          "Offline mode is the sandbox: it exercises the full loop with no keys, and CI runs the entire test suite this way. For a visual sandbox, the [homepage](/) plays a sample evolution and [the Lab](/app) plays a sample model race, both with made-up scores.",
         ),
       ],
     },

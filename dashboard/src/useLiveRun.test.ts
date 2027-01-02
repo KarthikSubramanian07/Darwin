@@ -75,3 +75,11 @@ describe("live event reducer", () => {
     expect(s.runId).toBe("r");
   });
 });
+
+describe("who made the edits", () => {
+  it("knows when an offline run called no model", () => {
+    expect(play([ev("run_started", { model_calls: false })]).modelCalls).toBe(false);
+    expect(play([ev("run_started", { model_calls: true })]).modelCalls).toBe(true);
+    expect(play([ev("run_started", {})]).modelCalls).toBe(true); // older servers do not say
+  });
+});

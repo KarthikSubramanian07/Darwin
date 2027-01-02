@@ -5,6 +5,7 @@ import { type JSX, lazy, Suspense, useMemo, useState } from "react";
 import type { DemoMode } from "../store/useDarwinRun";
 import { raceProgress, type RunState } from "../store/reducer";
 import type { RaceResult } from "../types";
+import { isSampleRun } from "../types";
 import { ActivityFeed } from "./ActivityFeed";
 import { CellDetail } from "./CellDetail";
 import { Decomposition } from "./Decomposition";
@@ -61,7 +62,7 @@ export function RunView({
       <div className="runview-bar">
         <div className="runview-title">
           <SourceBadge
-            source={state.summary?.source ?? (mode === "live" ? "live" : "recorded_demo")}
+            source={state.summary?.source ?? (mode === "live" ? "live" : "sample")}
             date={state.summary ? formatDate(state.summary.createdAt) : undefined}
           />
           <span className="runview-industry">{state.summary?.industry ?? industry}</span>
@@ -75,6 +76,13 @@ export function RunView({
           </div>
         ) : null}
       </div>
+
+      {isSampleRun(state.summary) ? (
+        <p className="sample-note dim">
+          These tasks and scores are made up to show how the Lab works. No models were called and
+          nothing ran in a sandbox.
+        </p>
+      ) : null}
 
       {mode === "live" ? <LiveBanner connection={state.connection} onFallback={onFallback} /> : null}
 

@@ -26,7 +26,7 @@ export function TopNav({
 
       <nav className="topnav-right" aria-label="Primary">
         <button className="btn btn-ghost" onClick={onOpenLibrary}>
-          Previous runs
+          Sample runs
         </button>
         <button
           className="btn btn-ghost"

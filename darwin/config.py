@@ -44,8 +44,8 @@ class Config:
             "FIREWORKS_BASE_URL", "https://api.fireworks.ai/inference/v1"
         )
     )
-    # Route model inference (mutation + race) through the Braintrust gateway so every call is
-    # traced and scored in Braintrust. Provider key lives in Braintrust AI-providers settings.
+    # Route the model calls of pipeline.build (decompose + synthesize) through the Braintrust
+    # gateway. Mutation calls always go to Fireworks directly (core/fw_client.py).
     use_braintrust_gateway: bool = field(
         default_factory=lambda: _flag("USE_BRAINTRUST_GATEWAY")
     )
@@ -57,6 +57,12 @@ class Config:
 
     # --- feature flags ---
     features: Features = field(default_factory=Features)
+    # Opt-in: without Daytona, run model-written code on this machine, which is not isolated.
+    # Stricter than _flag: only an explicit yes counts.
+    allow_local_exec: bool = field(
+        default_factory=lambda: os.getenv("DARWIN_ALLOW_LOCAL_EXEC", "").strip().lower()
+        in ("1", "true")
+    )
 
     # --- run params (demo-tuned defaults) ---
     population_size: int = field(default_factory=lambda: _int("POPULATION_SIZE", 8))
@@ -65,10 +71,16 @@ class Config:
     max_total_sandboxes: int = field(default_factory=lambda: _int("MAX_TOTAL_SANDBOXES", 48))
     max_wall_clock_s: int = field(default_factory=lambda: _int("MAX_WALL_CLOCK_S", 180))
     random_seed: int = field(default_factory=lambda: _int("RANDOM_SEED", 1337))
+    # Only 1 is accepted: there is no approval step during a run (see main.build_engine).
     auto_approve: bool = field(default_factory=lambda: _flag("AUTO_APPROVE"))
     # demo: generation index at which one deliberately-regressing canary child is seeded so the
     # auto-reject + rollback beat happens on stage (SPEC section 7). -1 = off.
     seed_regression_gen: int = field(default_factory=lambda: _int("SEED_REGRESSION_GEN", -1))
+
+    @property
+    def model_calls_enabled(self) -> bool:
+        """True when a model writes the mutations, False when they come from the built-in ladder."""
+        return bool(self.features.fireworks and self.fireworks_api_key)
 
 
 def load_config() -> Config:

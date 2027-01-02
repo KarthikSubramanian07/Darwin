@@ -1,7 +1,7 @@
 // Centralized mock model catalog.
 //
 // MOCK FIXTURE DATA. These are realistic Fireworks-style model ids, cost, and latency figures
-// used for the recorded demo and mock development runs. They are NOT live measurements. When the
+// used for the sample runs. They are NOT live measurements. When the
 // real Fireworks catalog + measured cost/latency land from Lane C, replace this file (only the
 // ids/labels/numbers here) and every fixture updates. See docs/LANE_D.md.
 

@@ -30,17 +30,9 @@ export interface FixtureConfig {
   scores: Record<string, Record<string, number>>;
   // sandbox[taskId][modelId] = passed/total for CODE tasks executed in Daytona
   sandbox?: Record<string, Record<string, { passed: number; total: number }>>;
-  // model ids whose Braintrust experiment link is unavailable (exercise the null path)
-  braintrustMissing?: string[];
-  braintrustBase?: string;
 }
 
-const slug = (s: string): string => s.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
-
 export function buildRunDoc(cfg: FixtureConfig): RunDoc {
-  const missing = new Set(cfg.braintrustMissing ?? []);
-  const btBase = cfg.braintrustBase ?? "https://www.braintrust.dev/app/Darwin/experiments";
-
   const results: RaceResult[] = [];
   for (const task of cfg.tasks) {
     for (const model of cfg.models) {
@@ -54,16 +46,16 @@ export function buildRunDoc(cfg: FixtureConfig): RunDoc {
         costPer1k: model.costPer1k,
         p50LatencyMs: model.p50LatencyMs,
         caseCount: task.caseCount,
-        braintrustUrl: missing.has(model.id)
-          ? null
-          : `${btBase}/${slug(cfg.industry)}-${task.id}-${slug(model.label)}`,
+        braintrustUrl: null, // sample data has no experiments behind it
         sandbox: sb,
         state: "complete",
       });
     }
   }
 
-  const routingCard = buildRoutingCard(cfg.industry, cfg.tasks, results, cfg.models);
+  const routingCard = buildRoutingCard(cfg.industry, cfg.tasks, results, cfg.models, {
+    sample: true,
+  });
   const overallScore =
     routingCard.entries.length > 0
       ? routingCard.entries.reduce((s, e) => s + e.score, 0) / routingCard.entries.length

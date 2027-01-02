@@ -3,7 +3,7 @@
     "runId": "legal-services-2026-07-24",
     "industry": "Legal services",
     "createdAt": "2026-07-24T09:41:00Z",
-    "source": "recorded_demo",
+    "source": "sample",
     "taskCount": 5,
     "modelCount": 5,
     "overallScore": 0.93
@@ -90,7 +90,7 @@
       "costPer1k": 0.9,
       "p50LatencyMs": 820,
       "caseCount": 12,
-      "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-contract_summary-llama-3-3-70b",
+      "braintrustUrl": null,
       "sandbox": null,
       "state": "complete"
     },
@@ -101,7 +101,7 @@
       "costPer1k": 0.9,
       "p50LatencyMs": 900,
       "caseCount": 12,
-      "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-contract_summary-qwen2-5-72b",
+      "braintrustUrl": null,
       "sandbox": null,
       "state": "complete"
     },
@@ -112,7 +112,7 @@
       "costPer1k": 0.9,
       "p50LatencyMs": 1100,
       "caseCount": 12,
-      "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-contract_summary-deepseek-v3",
+      "braintrustUrl": null,
       "sandbox": null,
       "state": "complete"
     },
@@ -123,7 +123,7 @@
       "costPer1k": 0.6,
       "p50LatencyMs": 1300,
       "caseCount": 12,
-      "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-contract_summary-kimi-k2",
+      "braintrustUrl": null,
       "sandbox": null,
       "state": "complete"
     },
@@ -145,7 +145,7 @@
       "costPer1k": 0.9,
       "p50LatencyMs": 820,
       "caseCount": 10,
-      "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-clause_extraction-llama-3-3-70b",
+      "braintrustUrl": null,
       "sandbox": null,
       "state": "complete"
     },
@@ -156,7 +156,7 @@
       "costPer1k": 0.9,
       "p50LatencyMs": 900,
       "caseCount": 10,
-      "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-clause_extraction-qwen2-5-72b",
+      "braintrustUrl": null,
       "sandbox": null,
       "state": "complete"
     },
@@ -167,7 +167,7 @@
       "costPer1k": 0.9,
       "p50LatencyMs": 1100,
       "caseCount": 10,
-      "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-clause_extraction-deepseek-v3",
+      "braintrustUrl": null,
       "sandbox": null,
       "state": "complete"
     },
@@ -178,7 +178,7 @@
       "costPer1k": 0.6,
       "p50LatencyMs": 1300,
       "caseCount": 10,
-      "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-clause_extraction-kimi-k2",
+      "braintrustUrl": null,
       "sandbox": null,
       "state": "complete"
     },
@@ -200,7 +200,7 @@
       "costPer1k": 0.9,
       "p50LatencyMs": 820,
       "caseCount": 10,
-      "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-citation_verification-llama-3-3-70b",
+      "braintrustUrl": null,
       "sandbox": null,
       "state": "complete"
     },
@@ -211,7 +211,7 @@
       "costPer1k": 0.9,
       "p50LatencyMs": 900,
       "caseCount": 10,
-      "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-citation_verification-qwen2-5-72b",
+      "braintrustUrl": null,
       "sandbox": null,
       "state": "complete"
     },
@@ -222,7 +222,7 @@
       "costPer1k": 0.9,
       "p50LatencyMs": 1100,
       "caseCount": 10,
-      "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-citation_verification-deepseek-v3",
+      "braintrustUrl": null,
       "sandbox": null,
       "state": "complete"
     },
@@ -233,7 +233,7 @@
       "costPer1k": 0.6,
       "p50LatencyMs": 1300,
       "caseCount": 10,
-      "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-citation_verification-kimi-k2",
+      "braintrustUrl": null,
       "sandbox": null,
       "state": "complete"
     },
@@ -255,7 +255,7 @@
       "costPer1k": 0.9,
       "p50LatencyMs": 820,
       "caseCount": 12,
-      "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-risk_classification-llama-3-3-70b",
+      "braintrustUrl": null,
       "sandbox": null,
       "state": "complete"
     },
@@ -266,7 +266,7 @@
       "costPer1k": 0.9,
       "p50LatencyMs": 900,
       "caseCount": 12,
-      "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-risk_classification-qwen2-5-72b",
+      "braintrustUrl": null,
       "sandbox": null,
       "state": "complete"
     },
@@ -277,7 +277,7 @@
       "costPer1k": 0.9,
       "p50LatencyMs": 1100,
       "caseCount": 12,
-      "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-risk_classification-deepseek-v3",
+      "braintrustUrl": null,
       "sandbox": null,
       "state": "complete"
     },
@@ -288,7 +288,7 @@
       "costPer1k": 0.6,
       "p50LatencyMs": 1300,
       "caseCount": 12,
-      "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-risk_classification-kimi-k2",
+      "braintrustUrl": null,
       "sandbox": null,
       "state": "complete"
     },
@@ -310,7 +310,7 @@
       "costPer1k": 0.9,
       "p50LatencyMs": 820,
       "caseCount": 8,
-      "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-sql_reporting-llama-3-3-70b",
+      "braintrustUrl": null,
       "sandbox": {
         "passed": 5,
         "total": 8
@@ -324,7 +324,7 @@
       "costPer1k": 0.9,
       "p50LatencyMs": 900,
       "caseCount": 8,
-      "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-sql_reporting-qwen2-5-72b",
+      "braintrustUrl": null,
       "sandbox": {
         "passed": 6,
         "total": 8
@@ -338,7 +338,7 @@
       "costPer1k": 0.9,
       "p50LatencyMs": 1100,
       "caseCount": 8,
-      "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-sql_reporting-deepseek-v3",
+      "braintrustUrl": null,
       "sandbox": {
         "passed": 8,
         "total": 8
@@ -352,7 +352,7 @@
       "costPer1k": 0.6,
       "p50LatencyMs": 1300,
       "caseCount": 8,
-      "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-sql_reporting-kimi-k2",
+      "braintrustUrl": null,
       "sandbox": {
         "passed": 4,
         "total": 8
@@ -387,8 +387,8 @@
         "scoreDelta": 0.05999999999999994,
         "p50LatencyMs": 1300,
         "costPer1k": 0.6,
-        "rationale": "Kimi K2 leads at 94% on real eval cases, 6 pts over the runner-up.",
-        "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-contract_summary-kimi-k2",
+        "rationale": "Kimi K2 leads at 94% in this sample, 6 pts over the runner-up.",
+        "braintrustUrl": null,
         "sandboxVerified": false
       },
       {
@@ -401,8 +401,8 @@
         "scoreDelta": 0.04999999999999993,
         "p50LatencyMs": 900,
         "costPer1k": 0.9,
-        "rationale": "Qwen2.5 72B leads at 95% on real eval cases, 5 pts over the runner-up.",
-        "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-clause_extraction-qwen2-5-72b",
+        "rationale": "Qwen2.5 72B leads at 95% in this sample, 5 pts over the runner-up.",
+        "braintrustUrl": null,
         "sandboxVerified": false
       },
       {
@@ -415,8 +415,8 @@
         "scoreDelta": 0.08000000000000007,
         "p50LatencyMs": 1100,
         "costPer1k": 0.9,
-        "rationale": "DeepSeek V3 leads at 93% on real eval cases, 8 pts over the runner-up.",
-        "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-citation_verification-deepseek-v3",
+        "rationale": "DeepSeek V3 leads at 93% in this sample, 8 pts over the runner-up.",
+        "braintrustUrl": null,
         "sandboxVerified": false
       },
       {
@@ -429,8 +429,8 @@
         "scoreDelta": 0.040000000000000036,
         "p50LatencyMs": 820,
         "costPer1k": 0.9,
-        "rationale": "Llama 3.3 70B leads at 91% on real eval cases, 4 pts over the runner-up.",
-        "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-risk_classification-llama-3-3-70b",
+        "rationale": "Llama 3.3 70B leads at 91% in this sample, 4 pts over the runner-up.",
+        "braintrustUrl": null,
         "sandboxVerified": false
       },
       {
@@ -443,9 +443,9 @@
         "scoreDelta": 0.12,
         "p50LatencyMs": 1100,
         "costPer1k": 0.9,
-        "rationale": "DeepSeek V3 leads at 92% on real eval cases, 12 pts over the runner-up, verified by execution (8/8 tests).",
-        "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-sql_reporting-deepseek-v3",
-        "sandboxVerified": true
+        "rationale": "DeepSeek V3 leads at 92% in this sample, 12 pts over the runner-up.",
+        "braintrustUrl": null,
+        "sandboxVerified": false
       }
     ]
   },
@@ -457,7 +457,7 @@
         "runId": "legal-services-2026-07-24",
         "industry": "Legal services",
         "createdAt": "2026-07-24T09:41:00Z",
-        "source": "recorded_demo",
+        "source": "sample",
         "taskCount": 5,
         "modelCount": 5,
         "overallScore": 0.93
@@ -756,7 +756,7 @@
         "costPer1k": 0.9,
         "p50LatencyMs": 820,
         "caseCount": 12,
-        "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-contract_summary-llama-3-3-70b",
+        "braintrustUrl": null,
         "sandbox": null,
         "state": "complete"
       }
@@ -783,7 +783,7 @@
         "costPer1k": 0.9,
         "p50LatencyMs": 900,
         "caseCount": 12,
-        "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-contract_summary-qwen2-5-72b",
+        "braintrustUrl": null,
         "sandbox": null,
         "state": "complete"
       }
@@ -810,7 +810,7 @@
         "costPer1k": 0.9,
         "p50LatencyMs": 1100,
         "caseCount": 12,
-        "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-contract_summary-deepseek-v3",
+        "braintrustUrl": null,
         "sandbox": null,
         "state": "complete"
       }
@@ -837,7 +837,7 @@
         "costPer1k": 0.6,
         "p50LatencyMs": 1300,
         "caseCount": 12,
-        "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-contract_summary-kimi-k2",
+        "braintrustUrl": null,
         "sandbox": null,
         "state": "complete"
       }
@@ -885,8 +885,8 @@
             "scoreDelta": 0.05999999999999994,
             "p50LatencyMs": 1300,
             "costPer1k": 0.6,
-            "rationale": "Kimi K2 leads at 94% on real eval cases, 6 pts over the runner-up.",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-contract_summary-kimi-k2",
+            "rationale": "Kimi K2 leads at 94% in this sample, 6 pts over the runner-up.",
+            "braintrustUrl": null,
             "sandboxVerified": false
           },
           {
@@ -899,8 +899,8 @@
             "scoreDelta": 0.04999999999999993,
             "p50LatencyMs": 900,
             "costPer1k": 0.9,
-            "rationale": "Qwen2.5 72B leads at 95% on real eval cases, 5 pts over the runner-up.",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-clause_extraction-qwen2-5-72b",
+            "rationale": "Qwen2.5 72B leads at 95% in this sample, 5 pts over the runner-up.",
+            "braintrustUrl": null,
             "sandboxVerified": false
           },
           {
@@ -913,8 +913,8 @@
             "scoreDelta": 0.08000000000000007,
             "p50LatencyMs": 1100,
             "costPer1k": 0.9,
-            "rationale": "DeepSeek V3 leads at 93% on real eval cases, 8 pts over the runner-up.",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-citation_verification-deepseek-v3",
+            "rationale": "DeepSeek V3 leads at 93% in this sample, 8 pts over the runner-up.",
+            "braintrustUrl": null,
             "sandboxVerified": false
           },
           {
@@ -927,8 +927,8 @@
             "scoreDelta": 0.040000000000000036,
             "p50LatencyMs": 820,
             "costPer1k": 0.9,
-            "rationale": "Llama 3.3 70B leads at 91% on real eval cases, 4 pts over the runner-up.",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-risk_classification-llama-3-3-70b",
+            "rationale": "Llama 3.3 70B leads at 91% in this sample, 4 pts over the runner-up.",
+            "braintrustUrl": null,
             "sandboxVerified": false
           },
           {
@@ -941,9 +941,9 @@
             "scoreDelta": 0.12,
             "p50LatencyMs": 1100,
             "costPer1k": 0.9,
-            "rationale": "DeepSeek V3 leads at 92% on real eval cases, 12 pts over the runner-up, verified by execution (8/8 tests).",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-sql_reporting-deepseek-v3",
-            "sandboxVerified": true
+            "rationale": "DeepSeek V3 leads at 92% in this sample, 12 pts over the runner-up.",
+            "braintrustUrl": null,
+            "sandboxVerified": false
           }
         ]
       }
@@ -970,7 +970,7 @@
         "costPer1k": 0.9,
         "p50LatencyMs": 820,
         "caseCount": 10,
-        "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-clause_extraction-llama-3-3-70b",
+        "braintrustUrl": null,
         "sandbox": null,
         "state": "complete"
       }
@@ -997,7 +997,7 @@
         "costPer1k": 0.9,
         "p50LatencyMs": 900,
         "caseCount": 10,
-        "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-clause_extraction-qwen2-5-72b",
+        "braintrustUrl": null,
         "sandbox": null,
         "state": "complete"
       }
@@ -1024,7 +1024,7 @@
         "costPer1k": 0.9,
         "p50LatencyMs": 1100,
         "caseCount": 10,
-        "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-clause_extraction-deepseek-v3",
+        "braintrustUrl": null,
         "sandbox": null,
         "state": "complete"
       }
@@ -1051,7 +1051,7 @@
         "costPer1k": 0.6,
         "p50LatencyMs": 1300,
         "caseCount": 10,
-        "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-clause_extraction-kimi-k2",
+        "braintrustUrl": null,
         "sandbox": null,
         "state": "complete"
       }
@@ -1099,8 +1099,8 @@
             "scoreDelta": 0.05999999999999994,
             "p50LatencyMs": 1300,
             "costPer1k": 0.6,
-            "rationale": "Kimi K2 leads at 94% on real eval cases, 6 pts over the runner-up.",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-contract_summary-kimi-k2",
+            "rationale": "Kimi K2 leads at 94% in this sample, 6 pts over the runner-up.",
+            "braintrustUrl": null,
             "sandboxVerified": false
           },
           {
@@ -1113,8 +1113,8 @@
             "scoreDelta": 0.04999999999999993,
             "p50LatencyMs": 900,
             "costPer1k": 0.9,
-            "rationale": "Qwen2.5 72B leads at 95% on real eval cases, 5 pts over the runner-up.",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-clause_extraction-qwen2-5-72b",
+            "rationale": "Qwen2.5 72B leads at 95% in this sample, 5 pts over the runner-up.",
+            "braintrustUrl": null,
             "sandboxVerified": false
           },
           {
@@ -1127,8 +1127,8 @@
             "scoreDelta": 0.08000000000000007,
             "p50LatencyMs": 1100,
             "costPer1k": 0.9,
-            "rationale": "DeepSeek V3 leads at 93% on real eval cases, 8 pts over the runner-up.",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-citation_verification-deepseek-v3",
+            "rationale": "DeepSeek V3 leads at 93% in this sample, 8 pts over the runner-up.",
+            "braintrustUrl": null,
             "sandboxVerified": false
           },
           {
@@ -1141,8 +1141,8 @@
             "scoreDelta": 0.040000000000000036,
             "p50LatencyMs": 820,
             "costPer1k": 0.9,
-            "rationale": "Llama 3.3 70B leads at 91% on real eval cases, 4 pts over the runner-up.",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-risk_classification-llama-3-3-70b",
+            "rationale": "Llama 3.3 70B leads at 91% in this sample, 4 pts over the runner-up.",
+            "braintrustUrl": null,
             "sandboxVerified": false
           },
           {
@@ -1155,9 +1155,9 @@
             "scoreDelta": 0.12,
             "p50LatencyMs": 1100,
             "costPer1k": 0.9,
-            "rationale": "DeepSeek V3 leads at 92% on real eval cases, 12 pts over the runner-up, verified by execution (8/8 tests).",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-sql_reporting-deepseek-v3",
-            "sandboxVerified": true
+            "rationale": "DeepSeek V3 leads at 92% in this sample, 12 pts over the runner-up.",
+            "braintrustUrl": null,
+            "sandboxVerified": false
           }
         ]
       }
@@ -1184,7 +1184,7 @@
         "costPer1k": 0.9,
         "p50LatencyMs": 820,
         "caseCount": 10,
-        "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-citation_verification-llama-3-3-70b",
+        "braintrustUrl": null,
         "sandbox": null,
         "state": "complete"
       }
@@ -1211,7 +1211,7 @@
         "costPer1k": 0.9,
         "p50LatencyMs": 900,
         "caseCount": 10,
-        "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-citation_verification-qwen2-5-72b",
+        "braintrustUrl": null,
         "sandbox": null,
         "state": "complete"
       }
@@ -1238,7 +1238,7 @@
         "costPer1k": 0.9,
         "p50LatencyMs": 1100,
         "caseCount": 10,
-        "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-citation_verification-deepseek-v3",
+        "braintrustUrl": null,
         "sandbox": null,
         "state": "complete"
       }
@@ -1265,7 +1265,7 @@
         "costPer1k": 0.6,
         "p50LatencyMs": 1300,
         "caseCount": 10,
-        "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-citation_verification-kimi-k2",
+        "braintrustUrl": null,
         "sandbox": null,
         "state": "complete"
       }
@@ -1313,8 +1313,8 @@
             "scoreDelta": 0.05999999999999994,
             "p50LatencyMs": 1300,
             "costPer1k": 0.6,
-            "rationale": "Kimi K2 leads at 94% on real eval cases, 6 pts over the runner-up.",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-contract_summary-kimi-k2",
+            "rationale": "Kimi K2 leads at 94% in this sample, 6 pts over the runner-up.",
+            "braintrustUrl": null,
             "sandboxVerified": false
           },
           {
@@ -1327,8 +1327,8 @@
             "scoreDelta": 0.04999999999999993,
             "p50LatencyMs": 900,
             "costPer1k": 0.9,
-            "rationale": "Qwen2.5 72B leads at 95% on real eval cases, 5 pts over the runner-up.",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-clause_extraction-qwen2-5-72b",
+            "rationale": "Qwen2.5 72B leads at 95% in this sample, 5 pts over the runner-up.",
+            "braintrustUrl": null,
             "sandboxVerified": false
           },
           {
@@ -1341,8 +1341,8 @@
             "scoreDelta": 0.08000000000000007,
             "p50LatencyMs": 1100,
             "costPer1k": 0.9,
-            "rationale": "DeepSeek V3 leads at 93% on real eval cases, 8 pts over the runner-up.",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-citation_verification-deepseek-v3",
+            "rationale": "DeepSeek V3 leads at 93% in this sample, 8 pts over the runner-up.",
+            "braintrustUrl": null,
             "sandboxVerified": false
           },
           {
@@ -1355,8 +1355,8 @@
             "scoreDelta": 0.040000000000000036,
             "p50LatencyMs": 820,
             "costPer1k": 0.9,
-            "rationale": "Llama 3.3 70B leads at 91% on real eval cases, 4 pts over the runner-up.",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-risk_classification-llama-3-3-70b",
+            "rationale": "Llama 3.3 70B leads at 91% in this sample, 4 pts over the runner-up.",
+            "braintrustUrl": null,
             "sandboxVerified": false
           },
           {
@@ -1369,9 +1369,9 @@
             "scoreDelta": 0.12,
             "p50LatencyMs": 1100,
             "costPer1k": 0.9,
-            "rationale": "DeepSeek V3 leads at 92% on real eval cases, 12 pts over the runner-up, verified by execution (8/8 tests).",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-sql_reporting-deepseek-v3",
-            "sandboxVerified": true
+            "rationale": "DeepSeek V3 leads at 92% in this sample, 12 pts over the runner-up.",
+            "braintrustUrl": null,
+            "sandboxVerified": false
           }
         ]
       }
@@ -1398,7 +1398,7 @@
         "costPer1k": 0.9,
         "p50LatencyMs": 820,
         "caseCount": 12,
-        "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-risk_classification-llama-3-3-70b",
+        "braintrustUrl": null,
         "sandbox": null,
         "state": "complete"
       }
@@ -1425,7 +1425,7 @@
         "costPer1k": 0.9,
         "p50LatencyMs": 900,
         "caseCount": 12,
-        "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-risk_classification-qwen2-5-72b",
+        "braintrustUrl": null,
         "sandbox": null,
         "state": "complete"
       }
@@ -1452,7 +1452,7 @@
         "costPer1k": 0.9,
         "p50LatencyMs": 1100,
         "caseCount": 12,
-        "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-risk_classification-deepseek-v3",
+        "braintrustUrl": null,
         "sandbox": null,
         "state": "complete"
       }
@@ -1479,7 +1479,7 @@
         "costPer1k": 0.6,
         "p50LatencyMs": 1300,
         "caseCount": 12,
-        "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-risk_classification-kimi-k2",
+        "braintrustUrl": null,
         "sandbox": null,
         "state": "complete"
       }
@@ -1527,8 +1527,8 @@
             "scoreDelta": 0.05999999999999994,
             "p50LatencyMs": 1300,
             "costPer1k": 0.6,
-            "rationale": "Kimi K2 leads at 94% on real eval cases, 6 pts over the runner-up.",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-contract_summary-kimi-k2",
+            "rationale": "Kimi K2 leads at 94% in this sample, 6 pts over the runner-up.",
+            "braintrustUrl": null,
             "sandboxVerified": false
           },
           {
@@ -1541,8 +1541,8 @@
             "scoreDelta": 0.04999999999999993,
             "p50LatencyMs": 900,
             "costPer1k": 0.9,
-            "rationale": "Qwen2.5 72B leads at 95% on real eval cases, 5 pts over the runner-up.",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-clause_extraction-qwen2-5-72b",
+            "rationale": "Qwen2.5 72B leads at 95% in this sample, 5 pts over the runner-up.",
+            "braintrustUrl": null,
             "sandboxVerified": false
           },
           {
@@ -1555,8 +1555,8 @@
             "scoreDelta": 0.08000000000000007,
             "p50LatencyMs": 1100,
             "costPer1k": 0.9,
-            "rationale": "DeepSeek V3 leads at 93% on real eval cases, 8 pts over the runner-up.",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-citation_verification-deepseek-v3",
+            "rationale": "DeepSeek V3 leads at 93% in this sample, 8 pts over the runner-up.",
+            "braintrustUrl": null,
             "sandboxVerified": false
           },
           {
@@ -1569,8 +1569,8 @@
             "scoreDelta": 0.040000000000000036,
             "p50LatencyMs": 820,
             "costPer1k": 0.9,
-            "rationale": "Llama 3.3 70B leads at 91% on real eval cases, 4 pts over the runner-up.",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-risk_classification-llama-3-3-70b",
+            "rationale": "Llama 3.3 70B leads at 91% in this sample, 4 pts over the runner-up.",
+            "braintrustUrl": null,
             "sandboxVerified": false
           },
           {
@@ -1583,9 +1583,9 @@
             "scoreDelta": 0.12,
             "p50LatencyMs": 1100,
             "costPer1k": 0.9,
-            "rationale": "DeepSeek V3 leads at 92% on real eval cases, 12 pts over the runner-up, verified by execution (8/8 tests).",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-sql_reporting-deepseek-v3",
-            "sandboxVerified": true
+            "rationale": "DeepSeek V3 leads at 92% in this sample, 12 pts over the runner-up.",
+            "braintrustUrl": null,
+            "sandboxVerified": false
           }
         ]
       }
@@ -1626,7 +1626,7 @@
         "costPer1k": 0.9,
         "p50LatencyMs": 820,
         "caseCount": 8,
-        "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-sql_reporting-llama-3-3-70b",
+        "braintrustUrl": null,
         "sandbox": {
           "passed": 5,
           "total": 8
@@ -1670,7 +1670,7 @@
         "costPer1k": 0.9,
         "p50LatencyMs": 900,
         "caseCount": 8,
-        "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-sql_reporting-qwen2-5-72b",
+        "braintrustUrl": null,
         "sandbox": {
           "passed": 6,
           "total": 8
@@ -1714,7 +1714,7 @@
         "costPer1k": 0.9,
         "p50LatencyMs": 1100,
         "caseCount": 8,
-        "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-sql_reporting-deepseek-v3",
+        "braintrustUrl": null,
         "sandbox": {
           "passed": 8,
           "total": 8
@@ -1758,7 +1758,7 @@
         "costPer1k": 0.6,
         "p50LatencyMs": 1300,
         "caseCount": 8,
-        "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-sql_reporting-kimi-k2",
+        "braintrustUrl": null,
         "sandbox": {
           "passed": 4,
           "total": 8
@@ -1826,8 +1826,8 @@
             "scoreDelta": 0.05999999999999994,
             "p50LatencyMs": 1300,
             "costPer1k": 0.6,
-            "rationale": "Kimi K2 leads at 94% on real eval cases, 6 pts over the runner-up.",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-contract_summary-kimi-k2",
+            "rationale": "Kimi K2 leads at 94% in this sample, 6 pts over the runner-up.",
+            "braintrustUrl": null,
             "sandboxVerified": false
           },
           {
@@ -1840,8 +1840,8 @@
             "scoreDelta": 0.04999999999999993,
             "p50LatencyMs": 900,
             "costPer1k": 0.9,
-            "rationale": "Qwen2.5 72B leads at 95% on real eval cases, 5 pts over the runner-up.",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-clause_extraction-qwen2-5-72b",
+            "rationale": "Qwen2.5 72B leads at 95% in this sample, 5 pts over the runner-up.",
+            "braintrustUrl": null,
             "sandboxVerified": false
           },
           {
@@ -1854,8 +1854,8 @@
             "scoreDelta": 0.08000000000000007,
             "p50LatencyMs": 1100,
             "costPer1k": 0.9,
-            "rationale": "DeepSeek V3 leads at 93% on real eval cases, 8 pts over the runner-up.",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-citation_verification-deepseek-v3",
+            "rationale": "DeepSeek V3 leads at 93% in this sample, 8 pts over the runner-up.",
+            "braintrustUrl": null,
             "sandboxVerified": false
           },
           {
@@ -1868,8 +1868,8 @@
             "scoreDelta": 0.040000000000000036,
             "p50LatencyMs": 820,
             "costPer1k": 0.9,
-            "rationale": "Llama 3.3 70B leads at 91% on real eval cases, 4 pts over the runner-up.",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-risk_classification-llama-3-3-70b",
+            "rationale": "Llama 3.3 70B leads at 91% in this sample, 4 pts over the runner-up.",
+            "braintrustUrl": null,
             "sandboxVerified": false
           },
           {
@@ -1882,9 +1882,9 @@
             "scoreDelta": 0.12,
             "p50LatencyMs": 1100,
             "costPer1k": 0.9,
-            "rationale": "DeepSeek V3 leads at 92% on real eval cases, 12 pts over the runner-up, verified by execution (8/8 tests).",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-sql_reporting-deepseek-v3",
-            "sandboxVerified": true
+            "rationale": "DeepSeek V3 leads at 92% in this sample, 12 pts over the runner-up.",
+            "braintrustUrl": null,
+            "sandboxVerified": false
           }
         ]
       }
@@ -1905,8 +1905,8 @@
             "scoreDelta": 0.05999999999999994,
             "p50LatencyMs": 1300,
             "costPer1k": 0.6,
-            "rationale": "Kimi K2 leads at 94% on real eval cases, 6 pts over the runner-up.",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-contract_summary-kimi-k2",
+            "rationale": "Kimi K2 leads at 94% in this sample, 6 pts over the runner-up.",
+            "braintrustUrl": null,
             "sandboxVerified": false
           },
           {
@@ -1919,8 +1919,8 @@
             "scoreDelta": 0.04999999999999993,
             "p50LatencyMs": 900,
             "costPer1k": 0.9,
-            "rationale": "Qwen2.5 72B leads at 95% on real eval cases, 5 pts over the runner-up.",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-clause_extraction-qwen2-5-72b",
+            "rationale": "Qwen2.5 72B leads at 95% in this sample, 5 pts over the runner-up.",
+            "braintrustUrl": null,
             "sandboxVerified": false
           },
           {
@@ -1933,8 +1933,8 @@
             "scoreDelta": 0.08000000000000007,
             "p50LatencyMs": 1100,
             "costPer1k": 0.9,
-            "rationale": "DeepSeek V3 leads at 93% on real eval cases, 8 pts over the runner-up.",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-citation_verification-deepseek-v3",
+            "rationale": "DeepSeek V3 leads at 93% in this sample, 8 pts over the runner-up.",
+            "braintrustUrl": null,
             "sandboxVerified": false
           },
           {
@@ -1947,8 +1947,8 @@
             "scoreDelta": 0.040000000000000036,
             "p50LatencyMs": 820,
             "costPer1k": 0.9,
-            "rationale": "Llama 3.3 70B leads at 91% on real eval cases, 4 pts over the runner-up.",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-risk_classification-llama-3-3-70b",
+            "rationale": "Llama 3.3 70B leads at 91% in this sample, 4 pts over the runner-up.",
+            "braintrustUrl": null,
             "sandboxVerified": false
           },
           {
@@ -1961,9 +1961,9 @@
             "scoreDelta": 0.12,
             "p50LatencyMs": 1100,
             "costPer1k": 0.9,
-            "rationale": "DeepSeek V3 leads at 92% on real eval cases, 12 pts over the runner-up, verified by execution (8/8 tests).",
-            "braintrustUrl": "https://www.braintrust.dev/app/Darwin/experiments/legal-services-sql_reporting-deepseek-v3",
-            "sandboxVerified": true
+            "rationale": "DeepSeek V3 leads at 92% in this sample, 12 pts over the runner-up.",
+            "braintrustUrl": null,
+            "sandboxVerified": false
           }
         ]
       }

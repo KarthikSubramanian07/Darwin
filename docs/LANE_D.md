@@ -129,7 +129,7 @@ race — so they do not carry the grid data the routing view needs.
 routing card through the same `lib/routing` code the live path uses). `models.ts` is the single,
 clearly-labeled place mock Fireworks model ids / cost / latency live. Winners differ per task by
 construction (Legal: Kimi / Qwen / DeepSeek / Llama / DeepSeek). `npx vite-node
-scripts/dumpFixtures.ts` serializes them to `data/runs/*.dashboard.json`.
+scripts/dumpFixtures.ts` serializes them to `data/runs/sample_*.json`.
 
 ## Live integration (what teammates need to wire)
 
@@ -161,9 +161,9 @@ protected route (`LoginGate`), and identity + workspace in the nav.
 
 ## Demo modes
 
-`Live pipeline` / `Recorded successful run` / `Mock development run`, switchable in the nav and
+`Live pipeline` / `Sample run` / `Mock development run`, switchable in the nav and
 lockable with `VITE_DEMO_MODE`. Default is `recorded` (safest). The selected source is always
-labeled; cached runs never display as LIVE.
+labeled; the bundled runs are made up and display as SAMPLE DATA, never as recorded or LIVE.
 
 ## Remaining integration points (open)
 

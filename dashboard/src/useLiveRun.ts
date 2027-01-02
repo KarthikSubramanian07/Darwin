@@ -22,6 +22,7 @@ export interface LiveState {
   runId: string;
   task: string;
   totalGens: number;
+  modelCalls: boolean; // false offline: edits come from the built-in solutions
   curve: number[]; // best fitness per completed generation
   pool: Genome[]; // every evaluated variant (id, gen, fit, model)
   events: RunEvent[]; // the evolution log, engine-truth
@@ -37,6 +38,7 @@ export const EMPTY: LiveState = {
   runId: "",
   task: "",
   totalGens: 6,
+  modelCalls: true,
   curve: [],
   pool: [],
   events: [],
@@ -65,6 +67,7 @@ export function reduce(s: LiveState, e: { type: string; payload: Record<string, 
         runId: p.run_id ?? "",
         task: p.task ?? "",
         totalGens: p.generations ?? 6,
+        modelCalls: p.model_calls !== false,
         running: true,
         events: [
           {

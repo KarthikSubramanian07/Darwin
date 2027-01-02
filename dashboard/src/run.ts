@@ -1,5 +1,5 @@
-// Sample run that the dashboard replays. Honest: this is a labelled replay of a representative
-// run, not live compute on the static page. Shapes mirror darwin/core/population.py so it can be
+// Sample run that the home page plays. The scores and events are made up, and the page says so;
+// nothing here was recorded from a real run. Shapes mirror darwin/core/population.py so it can be
 // swapped for a real RunRecord (data/runs/*.json) with no UI change.
 //
 // WIRING (kept in place): to show a real run, fetch a RunRecord JSON and map:
@@ -63,7 +63,7 @@ export const EVENTS: RunEvent[] = [
   { gen: 4, kind: "mutate", text: "g4-1 swapped to deepseek-v3 on the code tasks" },
   { gen: 4, kind: "champion", text: "new champion g4-1, 88%, deepseek-v3 breaks the plateau" },
   { gen: 5, kind: "eval", text: "final generation evaluated, all 16 cases passing" },
-  { gen: 5, kind: "champion", text: "champion g5-2, 100%, solved, awaiting human sign-off" },
+  { gen: 5, kind: "champion", text: "champion g5-2, 100%, solved, saved for review" },
 ];
 
 // the model race: tasks x models, best score per cell; winner index per task -> the routing card

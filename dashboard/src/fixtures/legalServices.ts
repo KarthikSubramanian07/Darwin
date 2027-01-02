@@ -1,5 +1,5 @@
-// MOCK FIXTURE: a complete recorded Legal services run. Five real legal tasks raced across five
-// models, scored on eval cases, with the SQL task executed in Daytona. The winners are
+// MOCK FIXTURE: a complete made-up Legal services run. Five real legal tasks raced across five
+// models, with invented scores and execution counts. The winners are
 // deliberately different per task (Kimi / Qwen / DeepSeek / Llama / DeepSeek) so the routing
 // story is honest: no single model wins every row.
 
@@ -78,13 +78,13 @@ const S = {
   sql_reporting: {
     [LLAMA_70B.id]: 0.75,
     [QWEN_72B.id]: 0.8,
-    [DEEPSEEK_V3.id]: 0.92, // winner, Daytona-verified
+    [DEEPSEEK_V3.id]: 0.92, // winner
     [KIMI_K2.id]: 0.7,
     [MIXTRAL_8X22B.id]: 0.78,
   },
 };
 
-// Daytona execution outcomes for the CODE task (passed / total hidden tests).
+// Invented execution outcomes for the CODE task (passed / total hidden tests).
 const SANDBOX = {
   sql_reporting: {
     [LLAMA_70B.id]: { passed: 5, total: 8 },
@@ -99,12 +99,11 @@ const config: FixtureConfig = {
   runId: "legal-services-2026-07-24",
   industry: "Legal services",
   createdAt: "2026-07-24T09:41:00Z",
-  source: "recorded_demo",
+  source: "sample",
   models: LEGAL_MODELS,
   tasks: TASKS,
   scores: S,
   sandbox: SANDBOX,
-  braintrustMissing: [MIXTRAL_8X22B.id], // Mixtral rows show the honest "no experiment link" path
 };
 
 export const legalServicesRun: RunDoc = buildRunDoc(config);

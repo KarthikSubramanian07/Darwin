@@ -1248,6 +1248,11 @@ dd {
 .live-banner .btn {
   margin-left: auto;
 }
+.sample-note {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+}
+
 .live-waiting {
   display: flex;
   flex-direction: column;

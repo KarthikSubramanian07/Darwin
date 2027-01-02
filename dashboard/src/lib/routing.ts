@@ -49,24 +49,31 @@ export function pickRunnerUp(results: RaceResult[]): RaceResult | null {
   return sorted[1];
 }
 
-const rationaleFor = (winner: RaceResult, runnerUp: RaceResult | null, model?: ModelInfo): string => {
+const rationaleFor = (
+  winner: RaceResult,
+  runnerUp: RaceResult | null,
+  model: ModelInfo | undefined,
+  sample: boolean,
+): string => {
   const name = model?.label ?? winner.modelId;
   const parts: string[] = [];
-  parts.push(`${name} leads at ${(winner.score * 100).toFixed(0)}% on real eval cases`);
+  parts.push(`${name} leads at ${(winner.score * 100).toFixed(0)}% ${sample ? "in this sample" : "on real eval cases"}`);
   if (runnerUp) {
     const delta = (winner.score - runnerUp.score) * 100;
     if (delta >= 0.5) parts.push(`${delta.toFixed(0)} pts over the runner-up`);
   }
-  if (winner.sandbox) parts.push(`verified by execution (${winner.sandbox.passed}/${winner.sandbox.total} tests)`);
+  if (winner.sandbox && !sample) parts.push(`verified by execution (${winner.sandbox.passed}/${winner.sandbox.total} tests)`);
   return parts.join(", ") + ".";
 };
 
-/** Fold each task's champion into a routing card. */
+/** Fold each task's champion into a routing card. `sample` marks made-up results, which must not
+ * be described as evidence. */
 export function buildRoutingCard(
   industry: string,
   tasks: TaskInfo[],
   results: RaceResult[],
   models: ModelInfo[],
+  { sample = false }: { sample?: boolean } = {},
 ): RoutingCard {
   const grouped = byTask(results);
   const modelById = new Map(models.map((m) => [m.id, m]));
@@ -86,9 +93,11 @@ export function buildRoutingCard(
       scoreDelta: runnerUp ? winner.score - runnerUp.score : 0,
       p50LatencyMs: winner.p50LatencyMs,
       costPer1k: winner.costPer1k,
-      rationale: rationaleFor(winner, runnerUp, modelById.get(winner.modelId)),
+      rationale: rationaleFor(winner, runnerUp, modelById.get(winner.modelId), sample),
       braintrustUrl: winner.braintrustUrl,
-      sandboxVerified: Boolean(winner.sandbox && winner.sandbox.passed === winner.sandbox.total),
+      sandboxVerified: Boolean(
+        !sample && winner.sandbox && winner.sandbox.passed === winner.sandbox.total,
+      ),
     });
   }
   return { industry, entries };

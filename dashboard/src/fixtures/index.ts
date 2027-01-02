@@ -1,5 +1,5 @@
-// Fixture registry: the recorded library + an industry -> run resolver used by mock and
-// recorded-demo modes. Legal services and Customer support are curated; anything else is
+// Fixture registry: the sample library + an industry -> run resolver used by both replay
+// modes. All of it is made up. Legal services and Customer support are curated; anything else is
 // generated deterministically so the demo never dead-ends on an unexpected industry.
 
 import { buildRunDoc, type FixtureConfig, type ModelSpec } from "./builder";
@@ -10,7 +10,7 @@ import type { RunDoc, TaskInfo, TaskType } from "../types";
 
 export { legalServicesRun, customerSupportRun };
 
-/** Recorded/persisted runs shown in the previous-run library. */
+/** Runs shown in the sample library. */
 export const RUN_LIBRARY: RunDoc[] = [legalServicesRun, customerSupportRun];
 
 const GENERIC_MODELS: ModelSpec[] = [LLAMA_70B, QWEN_72B, DEEPSEEK_V3, KIMI_K2];
@@ -55,7 +55,7 @@ export function generateGenericRun(industry: string): RunDoc {
     runId: `${slug(industry) || "run"}-${Date.now()}`,
     industry,
     createdAt: new Date().toISOString(),
-    source: "mock",
+    source: "sample",
     models: GENERIC_MODELS,
     tasks,
     scores,
@@ -63,8 +63,8 @@ export function generateGenericRun(industry: string): RunDoc {
   });
 }
 
-/** Resolve an industry string to a recorded/mock run for replay. */
-export function getRunForIndustry(industry: string, source: "recorded_demo" | "mock"): RunDoc {
+/** Resolve an industry string to a sample run for replay. "mock" marks the development mode. */
+export function getRunForIndustry(industry: string, source: "sample" | "mock"): RunDoc {
   const q = industry.trim().toLowerCase();
   let doc: RunDoc | null = null;
   if (/legal|law|contract/.test(q)) doc = legalServicesRun;

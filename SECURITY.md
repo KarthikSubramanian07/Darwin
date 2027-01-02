@@ -18,8 +18,9 @@ You should receive an acknowledgment within a few days. Please give a reasonable
 
 ## Scope notes
 
-Darwin runs untrusted LLM-written tool code. Prefer reports involving:
+Darwin runs untrusted LLM-written tool code, by default only in Daytona. `DARWIN_ALLOW_LOCAL_EXEC=1` runs it on your machine instead, in a subprocess that can read your files: use it only on a machine you can afford to lose. Prefer reports involving:
 
+- Model-written code running outside Daytona without that opt-in
 - Secret leakage from the local sandbox fallback into child processes
 - Path traversal via task / tool ids
 - Unauthenticated access to a non-loopback live server (`DARWIN_API_TOKEN` bypass)

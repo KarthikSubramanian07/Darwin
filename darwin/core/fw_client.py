@@ -68,7 +68,7 @@ class FireworksClient:
 
     def __init__(self, config: Config, *, max_concurrency: int = 6, max_retries: int = 4):
         self.config = config
-        self.enabled = bool(config.features.fireworks and config.fireworks_api_key)
+        self.enabled = config.model_calls_enabled
         self._sem = threading.Semaphore(max_concurrency)
         self._max_retries = max_retries
         self._client = None  # lazy; never built when disabled

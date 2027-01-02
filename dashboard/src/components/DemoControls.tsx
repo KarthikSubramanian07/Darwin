@@ -9,7 +9,7 @@ const MODES: DemoMode[] = ["live", "recorded", "mock"];
 
 const HELP: Record<DemoMode, string> = {
   live: "Streams real events from the local pipeline over WebSocket. Falls back honestly if the connection drops.",
-  recorded: "Replays a real, successful past run with recorded timing. Safest for the demo floor.",
+  recorded: "Plays a made-up run that shows how the Lab works. No models are called.",
   mock: "Deterministic development data for building and testing the UI.",
 };
 

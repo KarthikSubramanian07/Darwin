@@ -12,7 +12,7 @@ export type DemoMode = "live" | "recorded" | "mock";
 
 export const DEMO_MODE_LABEL: Record<DemoMode, string> = {
   live: "Live pipeline",
-  recorded: "Recorded successful run",
+  recorded: "Sample run",
   mock: "Mock development run",
 };
 
@@ -69,7 +69,7 @@ export function useDarwinRun(): UseDarwinRun {
         return;
       }
       if (mode === "recorded") {
-        startReplayDoc(getRunForIndustry(industry, "recorded_demo"));
+        startReplayDoc(getRunForIndustry(industry, "sample"));
         return;
       }
       // live: connect to the local event server and stream real events. No fabricated data:
@@ -109,7 +109,7 @@ export function useDarwinRun(): UseDarwinRun {
   const fallbackToRecorded = useCallback(
     (industry: string) => {
       setMode("recorded");
-      startReplayDoc(getRunForIndustry(industry, "recorded_demo"));
+      startReplayDoc(getRunForIndustry(industry, "sample"));
     },
     [startReplayDoc],
   );

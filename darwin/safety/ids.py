@@ -19,6 +19,11 @@ def slugify(value: str, *, fallback: str = "task") -> str:
     return cleaned or fallback
 
 
+def slugify_tool_id(value: str) -> str:
+    """Turn a model-suggested task name into an id that `require_tool_id` accepts."""
+    return slugify(value).replace("-", "_").strip("_") or "task"
+
+
 def require_slug(value: str, *, what: str = "id") -> str:
     if not isinstance(value, str) or not value or not _SLUG_RE.fullmatch(value):
         raise ValueError(

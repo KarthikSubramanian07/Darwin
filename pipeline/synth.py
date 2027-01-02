@@ -58,7 +58,11 @@ def _fireworks_cases(spec: TaskSpec, config: Config, n: int) -> list[dict]:
         response_format={"type": "json_object"},
     )
     data = json.loads(resp.choices[0].message.content)
-    cases = [c for c in data.get("cases", []) if "args" in c and "expected" in c]
+    cases = [
+        c
+        for c in data.get("cases", [])
+        if isinstance(c, dict) and isinstance(c.get("args"), list) and "expected" in c
+    ]
     if not cases:
         raise ValueError("empty synthesis")
     return cases[:n]

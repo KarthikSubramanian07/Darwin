@@ -57,6 +57,12 @@ class Config:
 
     # --- feature flags ---
     features: Features = field(default_factory=Features)
+    # Opt-in: without Daytona, run model-written code on this machine, which is not isolated.
+    # Stricter than _flag: only an explicit yes counts.
+    allow_local_exec: bool = field(
+        default_factory=lambda: os.getenv("DARWIN_ALLOW_LOCAL_EXEC", "").strip().lower()
+        in ("1", "true")
+    )
 
     # --- run params (demo-tuned defaults) ---
     population_size: int = field(default_factory=lambda: _int("POPULATION_SIZE", 8))
@@ -70,6 +76,11 @@ class Config:
     # auto-reject + rollback beat happens on stage (SPEC section 7). -1 = off.
     seed_regression_gen: int = field(default_factory=lambda: _int("SEED_REGRESSION_GEN", -1))
 
+
+    @property
+    def model_calls_enabled(self) -> bool:
+        """True when a model writes the mutations, False when they come from the built-in ladder."""
+        return bool(self.features.fireworks and self.fireworks_api_key)
 
 def load_config() -> Config:
     """Build a Config from the current environment."""

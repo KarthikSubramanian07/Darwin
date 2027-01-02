@@ -25,15 +25,29 @@ from darwin.server.events import EventChannel
 RUNS_DIR = data_root() / "runs"
 
 
+class RunRefusedError(RuntimeError):
+    """The settings ask for a guarantee this run could not keep."""
+
+
 def _make_sandbox_pool(config: Config):
-    """Return a sandbox pool: Daytona when enabled and importable, else the local fallback."""
+    """Return a sandbox pool: Daytona when enabled and importable, else the local fallback.
+
+    The local pool is not a security boundary, so it only takes code a model writes when the
+    user has opted in. Offline runs execute the built-in solutions and need no opt-in."""
+    reason = "FEATURE_DAYTONA is off"
     if config.features.daytona:
         try:
             from darwin.sandbox.daytona import DaytonaSandboxPool
 
             return DaytonaSandboxPool(config)
         except Exception as e:  # noqa: BLE001 - never let a missing SDK block the demo floor
-            print(f"[darwin] Daytona unavailable ({e}); falling back to local sandbox.")
+            reason = f"Daytona is unavailable: {e}"
+            print(f"[darwin] {reason}")
+    if config.model_calls_enabled and not config.allow_local_exec:
+        raise RunRefusedError(
+            f"refusing to run model-written code on this machine ({reason}). Set up Daytona, "
+            "use --offline, or set DARWIN_ALLOW_LOCAL_EXEC=1 to run it here without isolation."
+        )
     from darwin.sandbox.local import LocalSandboxPool
 
     return LocalSandboxPool()
@@ -77,7 +91,10 @@ def main() -> None:
         f"pop={config.population_size} gens={config.generations} features={config.features}"
     )
 
-    engine, sandboxes, events = build_engine(config, task, echo=args.echo)
+    try:
+        engine, sandboxes, events = build_engine(config, task, echo=args.echo)
+    except RunRefusedError as e:
+        raise SystemExit(f"[darwin] {e}") from None
     try:
         record = engine.run(task)
     finally:

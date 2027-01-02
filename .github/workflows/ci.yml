@@ -92,7 +92,7 @@ jobs:
           cache-dependency-path: dashboard/package-lock.json
       - name: Install
         working-directory: dashboard
-        run: npm ci || npm install
+        run: npm ci
       - name: Typecheck
         working-directory: dashboard
         run: npm run lint

@@ -92,6 +92,8 @@ class EvolutionEngine:
         )
         self._emit("run_started", {
             "run_id": run_id,
+            # False offline: mutations then come from the task's built-in solutions
+            "model_calls": bool(getattr(self.mutator, "use_fireworks", False)),
             "task": task.task_id,
             "total_cases": task.total_cases,
             "generations": self.config.generations,

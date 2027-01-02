@@ -174,7 +174,7 @@ function applyEvent(state: RunState, e: DarwinEvent): RunState {
         feed: pushFeed(base, {
           ts: e.ts,
           kind: "sandbox",
-          text: `${label(base, e.modelId)} output sent to Daytona for ${taskName(base, e.taskId)}`,
+          text: `${label(base, e.modelId)} output sent for execution on ${taskName(base, e.taskId)}`,
         }),
       };
     case "sandbox_result":
@@ -186,7 +186,7 @@ function applyEvent(state: RunState, e: DarwinEvent): RunState {
         feed: pushFeed(base, {
           ts: e.ts,
           kind: "sandbox",
-          text: `Daytona execution ${e.passed === e.total ? "passed" : "partial"} ${e.passed}/${e.total} tests`,
+          text: `Execution ${e.passed === e.total ? "passed" : "partial"} ${e.passed}/${e.total} tests`,
         }),
       };
     case "race_scored":

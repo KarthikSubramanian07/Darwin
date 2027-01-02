@@ -1,7 +1,7 @@
 # Darwin — 3-Minute Demo Runbook
 
 The goal: land one idea — **the best model is per-task, and here's the evidence** — in three
-minutes, with zero chance of a dead air moment. The demo floor is the **recorded run**; live is a
+minutes, with zero chance of a dead air moment. The demo floor is the **sample run** (made-up data, and labelled so); live is a
 bonus, not a dependency.
 
 > **Open `/app.html`, not `/`.** The dashboard ships as its own Vite entry so it does not collide
@@ -12,7 +12,7 @@ bonus, not a dependency.
 - [ ] `cd dashboard && npm install` done; `npm run build` is green.
 - [ ] `dashboard/.env` set. For the safest floor: `VITE_DEMO_MODE=recorded`.
 - [ ] `npm run dev` running; open `http://localhost:5173/app.html` and confirm the landing screen.
-- [ ] Open a recorded run once to warm it, then return to the landing screen.
+- [ ] Open a sample run once to warm it, then return to the landing screen.
 - [ ] Screen zoom / display scaling set so grid cells read from the back of the room.
 - [ ] Silence notifications; full-screen the browser.
 
@@ -26,7 +26,7 @@ bonus, not a dependency.
 
 - **Dashboard:** `cd dashboard && npm run dev` → `http://localhost:5173/app.html`
 - **(Live mode only)** the Python event server on `:8000` with a race emitter (see docs/LANE_D.md).
-  Not required for the recorded demo.
+  Not required for the sample demo.
 
 ### Browser tabs to preload
 
@@ -36,25 +36,25 @@ bonus, not a dependency.
 
 ## Live mode flow
 
-1. Nav → **Source: Recorded successful run** → switch to **Live pipeline**.
+1. Nav → **Source: Sample run** → switch to **Live pipeline**.
 2. Landing → type an industry → **Build my model stack**.
 3. The grid fills from the real event stream; narrate the climb.
-4. If anything stalls: the banner shows the connection state and a one-click **Open recorded
-   successful run** — take it and continue without breaking stride.
+4. If anything stalls: the banner shows the connection state and a one-click **Open the
+   sample run** — take it and continue without breaking stride.
 
-## Recorded fallback flow (the safe floor)
+## Sample fallback flow (the safe floor)
 
-1. Ensure **Source = Recorded successful run**.
+1. Ensure **Source = Sample run**.
 2. Landing → keep **Legal services** (or type any industry) → **Build my model stack**.
 3. Decomposition animates in, the grid races cell by cell, the routing card falls out. Everything
    is deterministic and offline.
 
 ## Failure recovery
 
-- **Wi-Fi dies / live stalls:** click **Open recorded successful run** in the banner. Never present
-  recorded data as live — the badge stays honest and that's fine to say out loud.
-- **Browser hiccup:** reload; open a run from **Previous runs** — cached runs open instantly.
-- **Total lock-up:** the previous-run library is the airbag; open Legal services and talk to the
+- **Wi-Fi dies / live stalls:** click **Open the sample run** in the banner. Never present
+  sample data as live or as a past run — the badge stays honest and that's fine to say out loud.
+- **Browser hiccup:** reload; open a run from **Sample runs** — they open instantly.
+- **Total lock-up:** the sample library is the airbag; open Legal services and talk to the
   finished routing card.
 
 ## The three minutes (spoken beats + timing)

@@ -16,12 +16,12 @@ export function ActivityFeed({ items }: { items: FeedItem[] }): JSX.Element {
   return (
     <section className="feed" aria-label="Activity feed">
       <div className="feed-head">
-        <h3>Live activity</h3>
+        <h3>Activity</h3>
       </div>
       <ol
         className="feed-list"
         tabIndex={0}
-        aria-label="Live activity events"
+        aria-label="Activity events"
         aria-live="polite"
       >
         {items.length === 0 ? (

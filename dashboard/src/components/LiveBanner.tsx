@@ -1,4 +1,4 @@
-// Honest live-connection status. On failure it offers recovery (open the recorded run) instead
+// Honest live-connection status. On failure it offers recovery (open the sample run) instead
 // of silently swapping in fake data while still claiming LIVE.
 
 import type { JSX } from "react";
@@ -27,7 +27,7 @@ export function LiveBanner({
       <span>{LABEL[connection] ?? "Live pipeline"}</span>
       {isError ? (
         <button className="btn btn-sm btn-primary" onClick={onFallback}>
-          Open recorded successful run
+          Open the sample run
         </button>
       ) : null}
     </div>

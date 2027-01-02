@@ -6,6 +6,7 @@ import type { JSX } from "react";
 import { buildExport, compareStacks } from "../lib/routing";
 import { latency, money, pct, signedPct, signedPts } from "../lib/format";
 import type { ModelInfo, RaceResult, RoutingCard, RunSummary, TaskInfo } from "../types";
+import { isSampleRun } from "../types";
 import { TaskTypeBadge } from "./Decomposition";
 
 interface RoutingViewProps {
@@ -48,6 +49,7 @@ export function RoutingView({
   onStartAnother,
 }: RoutingViewProps): JSX.Element {
   const cmp = compareStacks(card, results, models, tasks);
+  const isSample = isSampleRun(summary);
   const firstBraintrust = card.entries.find((e) => e.braintrustUrl)?.braintrustUrl ?? null;
 
   return (
@@ -57,8 +59,11 @@ export function RoutingView({
           Your optimized <span className="accent">{summary.industry}</span> model stack
         </h2>
         <p className="dim">
-          One specialist per task, each backed by real eval evidence
-          {card.entries.some((e) => e.sandboxVerified) ? " and execution" : ""}.
+          {isSample
+            ? "One specialist per task, as it would look with your own scores."
+            : `One specialist per task, each backed by real eval evidence${
+                card.entries.some((e) => e.sandboxVerified) ? " and execution" : ""
+              }.`}
         </p>
       </div>
 
@@ -186,15 +191,11 @@ export function RoutingView({
         >
           Export routing config
         </button>
-        <a
-          className={`btn btn-ghost ${firstBraintrust ? "" : "btn-disabled"}`}
-          href={firstBraintrust ?? undefined}
-          target="_blank"
-          rel="noreferrer"
-          aria-disabled={!firstBraintrust}
-        >
-          View Braintrust experiments
-        </a>
+        {firstBraintrust ? (
+          <a className="btn btn-ghost" href={firstBraintrust} target="_blank" rel="noreferrer">
+            View Braintrust experiments
+          </a>
+        ) : null}
         <button className="btn btn-ghost" onClick={onStartAnother}>
           Start another run
         </button>

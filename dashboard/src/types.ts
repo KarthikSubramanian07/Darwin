@@ -18,7 +18,8 @@ export type CellState =
   | "failed";
 
 // Honest provenance of what is on screen. Never show "live" over replayed data.
-export type RunSource = "live" | "recorded_demo" | "mock" | "previously_computed";
+// "sample" = made-up data bundled with the site; no model or sandbox was involved.
+export type RunSource = "live" | "sample" | "recorded_demo" | "mock" | "previously_computed";
 
 export interface ModelInfo {
   id: string; // Fireworks model id (or a clearly-marked mock id)
@@ -81,6 +82,9 @@ export interface RunSummary {
   modelCount: number;
   overallScore?: number; // average of per-task winning scores
 }
+
+export const isSampleRun = (run: RunSummary | null): boolean =>
+  run?.source === "sample" || run?.source === "mock";
 
 // A complete, self-contained run: persisted, recorded, or mock. `events` drives replay;
 // `results` + `routingCard` allow instant hydration with no fake loading.

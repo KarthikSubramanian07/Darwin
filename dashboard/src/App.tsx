@@ -27,7 +27,7 @@ const GUARDS = [
   "sandboxed self-modification",
   "a grader it can't touch",
   "regressions rolled back",
-  "a human signs off",
+  "nothing deploys itself",
 ];
 
 const MARQUEE = [
@@ -43,7 +43,7 @@ export default function App() {
   const [marqueePaused, setMarqueePaused] = useState(false);
 
   // Live when the WS server is up and at least one run has streamed; otherwise the bundled
-  // replay - always labelled as such (honesty rule: never present a cached run as live).
+  // sample - always labelled as such (honesty rule: never present sample data as a real run).
   const isLive = live.connected && live.hasData;
   const L = live.state;
 
@@ -100,9 +100,9 @@ export default function App() {
         ? "done, it solved itself · live run"
         : "server connected, ready"
     : phase === "playing"
-      ? `generation ${gen + 1} of 6 · replay`
+      ? `generation ${gen + 1} of 6 · sample run`
       : phase === "done"
-        ? "done, it solved itself · replay"
+        ? "done, it solved itself · sample run"
         : live.connected
           ? "server connected, ready when you are"
           : "ready when you are";
@@ -195,9 +195,9 @@ export default function App() {
                 ? "● live"
                 : "live run"
               : phase === "playing"
-                ? "● replay"
+                ? "● sample"
                 : phase === "done"
-                  ? "cached replay"
+                  ? "sample data"
                   : "ready"}
           </span>
         </div>
@@ -275,8 +275,10 @@ export default function App() {
         <h3>The race</h3>
         <div className="cap" style={{ marginBottom: 12 }}>
           {liveRaceReady
-            ? `${raceModels.length} models × ${raceRows.length} problems on ${L.task} · every cell is a best pass-rate from THIS run`
-            : `${MODELS.length} models × ${RACE.length} tasks · each cell is a Braintrust experiment · filling in as the run progresses`}
+            ? `${raceModels.length} models × ${raceRows.length} problems on ${L.task} · every cell is a best pass-rate from THIS run${
+                L.modelCalls ? "" : " · offline: no model was called, the edits are built-in solutions"
+              }`
+            : `${MODELS.length} models × ${RACE.length} tasks · sample data with made-up scores · filling in as the run progresses`}
         </div>
         <div className="racescroll" tabIndex={0} role="region" aria-label="Model race results">
           <div className="racegrid" style={{ gridTemplateColumns: `120px repeat(${raceModels.length}, minmax(64px, 1fr))` }}>
@@ -305,7 +307,9 @@ export default function App() {
                 {L.lastRewrite.kind === "tool" ? `tool ${L.lastRewrite.tool}` : L.lastRewrite.kind}
               </h3>
               <div className="cap">
-                no human wrote this. {L.lastRewrite.genomeId} did, to beat its parent.
+                {L.modelCalls
+                  ? `no human wrote this. ${L.lastRewrite.genomeId} did, to beat its parent.`
+                  : `offline run: ${L.lastRewrite.genomeId} took this edit from the task's built-in solutions.`}
               </div>
               <div className="diff">
                 {L.lastRewrite.kind === "model" ? (
@@ -328,7 +332,7 @@ export default function App() {
           ) : diffReady ? (
             <>
               <h3>What it rewrote in itself · gen 1 → 2</h3>
-              <div className="cap">no human wrote this. the agent did, to beat its last version.</div>
+              <div className="cap">an example of the kind of edit an agent makes to its own tool.</div>
               <div className="diff">
                 <span className="ctx">  def two_sum(nums, target):{"\n"}</span>
                 <span className="del">-     return []            # gives up{"\n"}</span>

@@ -1,4 +1,4 @@
-// MOCK FIXTURE: a second recorded run (Customer support) so the previous-run library has more
+// MOCK FIXTURE: a second made-up run (Customer support) so the sample library has more
 // than one entry. Smaller: four tasks, four models. Winners again differ per task.
 
 import { buildRunDoc, type FixtureConfig } from "./builder";
@@ -61,7 +61,7 @@ const S = {
   kb_sql: {
     [LLAMA_70B.id]: 0.72,
     [QWEN_72B.id]: 0.79,
-    [DEEPSEEK_V3.id]: 0.9, // winner, Daytona-verified
+    [DEEPSEEK_V3.id]: 0.9, // winner
     [KIMI_K2.id]: 0.68,
   },
 };
@@ -79,7 +79,7 @@ const config: FixtureConfig = {
   runId: "customer-support-2026-07-23",
   industry: "Customer support",
   createdAt: "2026-07-23T16:12:00Z",
-  source: "previously_computed",
+  source: "sample",
   models: MODELS,
   tasks: TASKS,
   scores: S,

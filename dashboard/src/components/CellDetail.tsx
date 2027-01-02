@@ -57,7 +57,7 @@ export function CellDetail({
             </div>
             {result.sandbox ? (
               <div>
-                <dt>Daytona execution</dt>
+                <dt>Execution</dt>
                 <dd className={result.sandbox.passed === result.sandbox.total ? "ok" : "partial"}>
                   {result.sandbox.passed}/{result.sandbox.total} tests
                 </dd>

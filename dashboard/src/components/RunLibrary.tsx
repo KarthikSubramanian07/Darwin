@@ -1,4 +1,4 @@
-// Previous-run library, built from persisted/recorded RunDocs. Cached runs open INSTANTLY (the
+// Run library, built from the bundled sample RunDocs. They open INSTANTLY (the
 // store hydrates final state; no fake loading). Every card carries an honest source badge.
 
 import type { JSX } from "react";
@@ -18,8 +18,8 @@ export function RunLibrary({
     <section className="library">
       <div className="library-head">
         <div>
-          <h2>Previous runs</h2>
-          <p className="dim">Recorded and previously computed routing runs. Open any instantly.</p>
+          <h2>Sample runs</h2>
+          <p className="dim">Made-up routing runs that show how the Lab works. Open any instantly.</p>
         </div>
         <button className="btn btn-ghost" onClick={onClose}>
           Close

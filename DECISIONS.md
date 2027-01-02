@@ -83,8 +83,8 @@ official docs. These SDKs change; training data is stale.
 **Braintrust AI gateway (verified 2026-07-24):** route any provider through Braintrust with the
 OpenAI client at `base_url="https://gateway.braintrust.dev/v1"`, `api_key=BRAINTRUST_API_KEY`,
 model `fireworks/<slug>`. Provider key is stored in Braintrust AI-providers settings, not locally.
-`darwin/llm.py` uses this when `USE_BRAINTRUST_GATEWAY=1`, so the model race + mutation calls are
-traced and scored in Braintrust. Experiment chaining for the climb: `BaseExperiment()` /
+`darwin/llm.py` uses this when `USE_BRAINTRUST_GATEWAY=1` for the pipeline's calls only; mutation
+calls go to Fireworks directly (D13). Experiment chaining for the climb: `BaseExperiment()` /
 `base_experiment` + comparative scorers (`autoevals.Battle`/`Summary`), or
 `summarize(comparison_experiment_id=...)`.
 
@@ -133,4 +133,21 @@ one exec and the demo beat (regression -> rolled_back) stays visibly instant.
 containment story is unchanged (the sandbox itself is still the isolation boundary); if a
 demo ever needs full-image rollback, the platform snapshot path is the upgrade.
 
-<!-- Append D13+ as decisions are made during the sprint. -->
+### D13 - The code keeps the public promises (supersedes parts of D2, D4, D5 and D11)
+**What:**
+- Model-written code only runs in Daytona. With Fireworks on and Daytona missing, a run is refused
+  unless `DARWIN_ALLOW_LOCAL_EXEC=1`. Offline runs execute the built-in solutions and are unchanged.
+- The mutator sees the input and its own wrong output for a failing case, never the expected
+  answer.
+- A failed or unusable model call carries the parent forward unchanged. It used to advance the
+  hand-written ladder, which credited the model with our solutions.
+- There is no human approval step. `AUTO_APPROVE=0` is refused instead of approving silently.
+- The Braintrust gateway covers `pipeline.build` only.
+- The runs in the Lab and on the home page are samples with made-up scores and say so.
+
+**Why:** the README and the site claimed the stronger behavior while the code did something else.
+**Caveat:** live runs may climb more slowly without expected answers and ladder help. The
+`sample_run-*.json` records in `data/runs/` were made under the earlier rules. Every case still
+counts toward the score; there is no held-out set.
+
+<!-- Append D14+ as decisions are made during the sprint. -->

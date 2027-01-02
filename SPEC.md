@@ -4,7 +4,8 @@
 
 Hackathon working plan. Team of 4. Sponsors: Daytona, Braintrust, Fireworks.
 Companion to [README.md](./README.md) (the pitch), [CONTRIBUTING.md](./CONTRIBUTING.md) (lane
-map), and [DECISIONS.md](./DECISIONS.md) (architecture calls).
+map), and [DECISIONS.md](./DECISIONS.md) (architecture calls). This is the plan as written for the
+hackathon: the human veto and the gateway for mutation calls were not built (DECISIONS D13).
 
 ---
 
